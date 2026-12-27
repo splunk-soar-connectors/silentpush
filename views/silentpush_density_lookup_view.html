@@ -1,4 +1,4 @@
-{% extends 'widgets/widget_template.html' %}
+{% extends "widgets/widget_template.html" %}
 {% load custom_template %}
 {% block custom_title_prop %}
   {% if title_logo %}
@@ -103,17 +103,17 @@ and limitations under the License.
     {% for result in results %}
       <!-- loop for each result -->
       {% if not result.data or not result.data.0.response.records %}
-        <center>
+        <div style="text-align: center">
           <h4 class="wf-h4-style">No data found</h4>
-        </center>
+        </div>
       {% elif result.data.0.response.error %}
-        <center>
+        <div style="text-align: center">
           <h4 class="wf-h4-style">{{ result.data.0.response.error }}</h4>
-        </center>
+        </div>
       {% elif result.data.0.response.records.0.error %}
-        <center>
+        <div style="text-align: center">
           <h4 class="wf-h4-style">{{ result.data.0.response.records.0.error }}</h4>
-        </center>
+        </div>
       {% else %}
         <!------------------- For each Result ---------------------->
         <h3 class="wf-h3-style">Density Lookup</h3>

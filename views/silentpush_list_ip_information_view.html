@@ -1,4 +1,4 @@
-{% extends 'widgets/widget_template.html' %}
+{% extends "widgets/widget_template.html" %}
 {% load custom_template %}
 {% block custom_title_prop %}
   {% if title_logo %}
@@ -104,9 +104,9 @@ and limitations under the License.
     {% for result in results %}
       <!-- loop for each result -->
       {% if not result.data %}
-        <center>
+        <div style="text-align: center">
           <h4 class="wf-h4-style">No data found</h4>
-        </center>
+        </div>
       {% else %}
         <!------------------- For each Result ---------------------->
         {% if result.is_ip_found %}
@@ -214,9 +214,11 @@ and limitations under the License.
           <h3 class="wf-h3-style">Error Response</h3>
           <div class="metadata_div">
             <!--Default View-->
-            <div class="panel-group" id="server-information">
+            <div class="panel-group"
+                 id="{% if result.is_ip_found %}server-error-information{% else %}server-information{% endif %}">
               <div class="panel">
-                <div id="default-view-table" class="panel-collapse collapse in">
+                <div id="{% if result.is_ip_found %}server-error-view-table{% else %}default-view-table{% endif %}"
+                     class="panel-collapse collapse in">
                   <table class="wf-table-horizontal datatable">
                     <thead>
                       <tr>
