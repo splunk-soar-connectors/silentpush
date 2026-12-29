@@ -1012,130 +1012,212 @@ LIVE_URL_SCAN_VALID_RESP = {
                     '!function(e,t){"obje c24f8f88e38a550d4c75489b627bd0c99e391af61a194400366205665a5a13b9',
                     'var siteConfig= {"lo d5c24feb9764817d7c62e9814d3805565c10a44e9ce0412d20b9aee804a29e2e',
                     "(function(i,s,o,g,r, fc05e690fa1aeb6ddea214766aea8ee18c210049219400582b012bd87df0823e",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-jquery"
-                    ".9283f4431df92f66f6d0e4cb812e6d1a.js "
-                    "f7209c2f52ed9e5b77d398565b40071ecbebbb47338f4da30e6a224a39d002a6",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-auth"
-                    ".bc4fb52047c0100e3dcd2397929bb314.js "
-                    "e9d22cd86c6ea11e4eafd79f411a47e64fd0bf5a99460eae003fb6e5c6fb11b1",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/global-nav/header/v2"
-                    "/header/clientlibs.8664993d1a4d1463d65aaef0982a8cc0.js "
-                    "282ebab5674cd8b559922608e5dde44adcfe2e7f1b1e58bd36851266aa7ddbb8",  # pragma: allowlist secret
-                    "https://d38eume8qu1hmc.cloudfront.net/1.1.31/searchBar.js "
-                    "5e37c70bf298ac69e106565b0539f72166cbc75bfa0b542a1a1152d1e762e875",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/pushdown-banner/v1"
-                    "/pushdown-banner/clientlibs.9d9c94aff11885388922b0b1db36556f.js "
-                    "087837ef594e8837634cd26df9d746bdb74dc278e092174213a47f4b9a82e301",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/text-image/v1/text-image"
-                    "/clientlibs.a847dd701b48fea033ef33984f557bd0.js "
-                    "9cd59cc914ceeac3cce1a305c686fdf1d9610c843c6fd2c929dcde049c35fe60",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/hero-component/v2/hero"
-                    "-component/clientlibs.6b0123845c17d0eb3f4aec4980acf88e.js "
-                    "ef6d73fe18aba0ddfc761c61732aa69f5e05fcf1fedd5bb29628242f04ef3821",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/flex-container/v1/flex"
-                    "-container/clientlibs.4e1e7d39f04680b56d046213688df763.js "
-                    "91507bc88ca6c1acf03d5fe7f2e5f186e0cf6ca128b702d0aa8aae788675e5d3",  # pragma: allowlist secret
-                    "https://unpkg.com/@rive-app/canvas@2.9.1 "
-                    "8029940351ba3643a29d5ffb645ef30988178af9cb93622733bb5ba7afb0ade3",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-marketecture"
-                    ".a534be5fb908b6b06f3c77a6251d48aa.js "
-                    "289ecec8b7e698c8b7755b40f0b6a33ef90e09a187a42dfd66c40d93a30b7e9e",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/splunk-quotes/v1/splunk"
-                    "-quotes/clientlibs.5bdd1e30a35075e6a2ca0793e28257d9.js "
-                    "2e2d1e1e789c66fa168d9ca7b942a65e9f684122872fc140090d8834c7052eb8",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/splunk-data-outcomes/v1"
-                    "/splunk-data-outcomes/clientlibs.bf7a863b891b8df36ccd616044faf65e.js "
-                    "c280e2e3b33ce66eba4afd463a4e47716e1e947aa2273b3bcc0790de263a7ef8",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/customer-quote/v1/customer"
-                    "-quote/clientlibs.90f0e3e8567d8f2b7bbe78458c45bb62.js "
-                    "12efe53cbf98f26653588dd07fe0219500177bcc95bea4dd5fabb266a12829f9",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/socialband/v1/socialband"
-                    "/clientlibs.028e32b1783ebdfe5039af1b1e2282c4.js "
-                    "0d16abaa54b6d14f717daf56aafe1dc3ac63469bb043539aa30e644893199101",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/global-nav/footer/v1"
-                    "/footer/clientlibs.392b4d95da7ee637b9828f935687561d.js "
-                    "e227a9197be25c691853d4bb7ed59c210fd214bce8781bea05cd1145a9abde1c",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-vendors"
-                    ".1664924506edd458286f23cf229b65cf.js "
-                    "f24272ce1510a4e65a930dd47df47362ec8aec2d09f09d89fc32c5451bd68ffd",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-dependencies"
-                    ".c2a178b62db60612f924426698ab56c7.js "
-                    "c2a08328e29e573abc743cc9f0b80b46be19ccf6e38f3163268103a3ba0da43c",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/clientlibs/granite/jquery/granite/csrf"
-                    ".a9dcac4698709ca8e1cbc88363cf0793.js "
-                    "ca3fdf8e723931b1d002a556813d3a80fde72f2ccdc755b0b253f619bb872f65",  # pragma: allowlist secret
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-site"
-                    ".8bd613922c8f61d6eb3f689208b118df.js "
-                    "4bc57159cbd3706ff256692136234b4990e9d0758f0a5a02858242367f171ac6",  # pragma: allowlist secret
-                    "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js "
-                    "92e4588c227a58321a728574129e52ec244df30b90fc9a64a30ee65410104c41",  # pragma: allowlist secret
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-jquery"
+                        ".9283f4431df92f66f6d0e4cb812e6d1a.js "
+                        "f7209c2f52ed9e5b77d398565b40071ecbebbb47338f4da30e6a224a39d002a6"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-auth"
+                        ".bc4fb52047c0100e3dcd2397929bb314.js "
+                        "e9d22cd86c6ea11e4eafd79f411a47e64fd0bf5a99460eae003fb6e5c6fb11b1"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/global-nav/header/v2"
+                        "/header/clientlibs.8664993d1a4d1463d65aaef0982a8cc0.js "
+                        "282ebab5674cd8b559922608e5dde44adcfe2e7f1b1e58bd36851266aa7ddbb8"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://d38eume8qu1hmc.cloudfront.net/1.1.31/searchBar.js "
+                        "5e37c70bf298ac69e106565b0539f72166cbc75bfa0b542a1a1152d1e762e875"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/pushdown-banner/v1"
+                        "/pushdown-banner/clientlibs.9d9c94aff11885388922b0b1db36556f.js "
+                        "087837ef594e8837634cd26df9d746bdb74dc278e092174213a47f4b9a82e301"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/text-image/v1/text-image"
+                        "/clientlibs.a847dd701b48fea033ef33984f557bd0.js "
+                        "9cd59cc914ceeac3cce1a305c686fdf1d9610c843c6fd2c929dcde049c35fe60"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/hero-component/v2/hero"
+                        "-component/clientlibs.6b0123845c17d0eb3f4aec4980acf88e.js "
+                        "ef6d73fe18aba0ddfc761c61732aa69f5e05fcf1fedd5bb29628242f04ef3821"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/flex-container/v1/flex"
+                        "-container/clientlibs.4e1e7d39f04680b56d046213688df763.js "
+                        "91507bc88ca6c1acf03d5fe7f2e5f186e0cf6ca128b702d0aa8aae788675e5d3"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://unpkg.com/@rive-app/canvas@2.9.1 "
+                        "8029940351ba3643a29d5ffb645ef30988178af9cb93622733bb5ba7afb0ade3"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-marketecture"
+                        ".a534be5fb908b6b06f3c77a6251d48aa.js "
+                        "289ecec8b7e698c8b7755b40f0b6a33ef90e09a187a42dfd66c40d93a30b7e9e"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/splunk-quotes/v1/splunk"
+                        "-quotes/clientlibs.5bdd1e30a35075e6a2ca0793e28257d9.js "
+                        "2e2d1e1e789c66fa168d9ca7b942a65e9f684122872fc140090d8834c7052eb8"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/splunk-data-outcomes/v1"
+                        "/splunk-data-outcomes/clientlibs.bf7a863b891b8df36ccd616044faf65e.js "
+                        "c280e2e3b33ce66eba4afd463a4e47716e1e947aa2273b3bcc0790de263a7ef8"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/customer-quote/v1/customer"
+                        "-quote/clientlibs.90f0e3e8567d8f2b7bbe78458c45bb62.js "
+                        "12efe53cbf98f26653588dd07fe0219500177bcc95bea4dd5fabb266a12829f9"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/socialband/v1/socialband"
+                        "/clientlibs.028e32b1783ebdfe5039af1b1e2282c4.js "
+                        "0d16abaa54b6d14f717daf56aafe1dc3ac63469bb043539aa30e644893199101"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/global-nav/footer/v1"
+                        "/footer/clientlibs.392b4d95da7ee637b9828f935687561d.js "
+                        "e227a9197be25c691853d4bb7ed59c210fd214bce8781bea05cd1145a9abde1c"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-vendors"
+                        ".1664924506edd458286f23cf229b65cf.js "
+                        "f24272ce1510a4e65a930dd47df47362ec8aec2d09f09d89fc32c5451bd68ffd"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-dependencies"
+                        ".c2a178b62db60612f924426698ab56c7.js "
+                        "c2a08328e29e573abc743cc9f0b80b46be19ccf6e38f3163268103a3ba0da43c"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/clientlibs/granite/jquery/granite/csrf"
+                        ".a9dcac4698709ca8e1cbc88363cf0793.js "
+                        "ca3fdf8e723931b1d002a556813d3a80fde72f2ccdc755b0b253f619bb872f65"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-site"
+                        ".8bd613922c8f61d6eb3f689208b118df.js "
+                        "4bc57159cbd3706ff256692136234b4990e9d0758f0a5a02858242367f171ac6"  # pragma: allowlist secret
+                    ),
+                    (
+                        "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js "
+                        "92e4588c227a58321a728574129e52ec244df30b90fc9a64a30ee65410104c41"  # pragma: allowlist secret
+                    ),
                 ],
                 "js_ssdeep": [
                     '!function(e,t){"obje 48:1lhSu12EpWVo6Zm+oA+CIaSjh3Y/0UiQHjDHIEmZ:HhiiF7vwXYZ',
                     "(function(i,s,o,g,r, 12:9Lo73Xy3dYIRWlob6vIwvM7mmHEaCER6b:po73XyNYIRWlobgIQmm2EW6b",
-                    'var siteConfig= {"lo 12:EqJmr4KLXIPpup6S1zsE6Sk5ijEgy9J6XfCyusVQGluU5hzOP1/pn/MC/m3/Db:LC'
-                    "+2FzL67iYgcECbsVuUz6P1/pn/3/Uv",  # pragma: allowlist secret
+                    (
+                        'var siteConfig= {"lo 12:EqJmr4KLXIPpup6S1zsE6Sk5ijEgy9J6XfCyusVQGluU5hzOP1/pn/MC/m3/Db:LC'
+                        "+2FzL67iYgcECbsVuUz6P1/pn/3/Uv"  # pragma: allowlist secret
+                    ),
                     '!function(e){var n=" 48:TShMqSVZGPB4JlJMYwFiC0nVHYVnc7eWTYXwNZZq6/viUUAgIB21EqYrsr6eoam4:OwMRiC0npYxUYgLZqSU/EqKaPLA4CIuy',
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-jquery"
-                    ".9283f4431df92f66f6d0e4cb812e6d1a.js "
-                    "3072:zbPxwcv91BspLL8+SmBQ47GKSO3jgD18bg5GmLeaYUs9sqXTW:zbPGK91W58EBQ47GKwFpqa",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-auth"
-                    ".bc4fb52047c0100e3dcd2397929bb314.js "
-                    "384:5eoYvNn5OW1sjvL+FBpfHmMAb49kYF5kzNU0au1U8s2S8WxR:5eoFW1s2FCZY0zNU0au1U8s58W7",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/global-nav/header/v2"
-                    "/header/clientlibs.8664993d1a4d1463d65aaef0982a8cc0.js "
-                    "1536:YC75aSHV+seuA9BzaPmWAOK8jO7DBXU+Bz7u9JwiSN1tD+f50XaPL/jrb3NSt6RZ:Y8aSHoCPOJvc0Kfp",
-                    "https://d38eume8qu1hmc.cloudfront.net/1.1.31/searchBar.js "
-                    "6144:piTkeBNDCvNXAA31LS1oItqb9HAgi30xciPIGIzkLiOnDo1ag+qkq5RbESuOERjh:YTky5+AAWQ941X+qvtHuOERjww",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/pushdown-banner/v1"
-                    "/pushdown-banner/clientlibs.9d9c94aff11885388922b0b1db36556f.js "
-                    "768:YJH0qaNOwJy3sWqhbXsF9abQmyalGwBk6qeMO6+TVV5RxKtjt:Y50MwJLbXKabQbwB/bVngtB",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/text-image/v1/text-image"
-                    "/clientlibs.a847dd701b48fea033ef33984f557bd0.js "
-                    "96:XR5D9s2wSvGLFyXmDMyXH6+FFQ+JyCYRMl64SSaAcVgbm59N+zSXVn6mbadBckQT:XpGLFcmgcfL7aAXeVxeM"
-                    "+dB3VsXAJQ",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/hero-component/v2/hero"
-                    "-component/clientlibs.6b0123845c17d0eb3f4aec4980acf88e.js "
-                    "48:kauEciSALzuerkIzSsE8rdQZMgPij4sz6MQZMgPiW:d5hAt8rdyXWFzXyXd",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/flex-container/v1/flex"
-                    "-container/clientlibs.4e1e7d39f04680b56d046213688df763.js "
-                    "384:CJQP7PBDj5HZjLb+RrLG5lFiBxQfWWM3CuEnrd8xkwBV8MX:YQP7PB/zEcfNrd8xkgVhX",
-                    "https://unpkg.com/@rive-app/canvas@2.9.1 "
-                    "1536:esSoVMmqGTiqbKU93SCDimoz8hJIT1xbGb303U3WD3m3f3Sh3x3D53jyf3E333Hj:vSofTiq+U9izmoa+lFo0j",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-marketecture"
-                    ".a534be5fb908b6b06f3c77a6251d48aa.js "
-                    "384:zelNgTcsmDKpHbjSi0jOT0yRFfitZtKlXkTb3H6EqswnYLxT/mfBOLEfLoY2tgnp:UycsKmiFK+TbX0YLxTuBO2S6",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/splunk-quotes/v1/splunk"
-                    "-quotes/clientlibs.5bdd1e30a35075e6a2ca0793e28257d9.js "
-                    "48:k274DNSDgPyuf/qBBbT4NsTh+pk5zSsMfQZMgPMy4mHZz41TQZM2MQZMgPfp7:F70sDgPyo/qzQNwayXF5HeNyeyXfN",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/splunk-data-outcomes/v1"
-                    "/splunk-data-outcomes/clientlibs.bf7a863b891b8df36ccd616044faf65e.js "
-                    "96:tCZ+yXWPfXK39LJvfRy1165tfcdESnH0myAJueENWNc4MpBLJQg0YNjUBIRfHyX1:JcWXXK39LJHRI67uZbnMpxesfHc1",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/customer-quote/v1/customer"
-                    "-quote/clientlibs.90f0e3e8567d8f2b7bbe78458c45bb62.js "
-                    "384:+76h3z1dRfVK8+cYQqPbfqhBOwqq4CJK2kCFBicK0eXw9SkJANOzy23aty:i6lhdRfVKlctYsBir0eXwbQOzymuy",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/socialband/v1/socialband"
-                    "/clientlibs.028e32b1783ebdfe5039af1b1e2282c4.js "
-                    "768:8pWulcGCskxhw9pDSYnlzvUvX9u5TcVKQF5L44GdE7aXXf+A7O:8pWuW8zvRcVGdESGA7O",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/global-nav/footer/v1"
-                    "/footer/clientlibs.392b4d95da7ee637b9828f935687561d.js "
-                    "768:BpX2dv/QqrMhF0q4PocSXlWWp/kZub8C6:Bpm/QqrMhFzt/kUIC6",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-vendors"
-                    ".1664924506edd458286f23cf229b65cf.js "
-                    "49152:J9Xgr4tc5rXYxH9Afvc/L6X81KJJYo4EcoONAYmSvQkXkyp3d0qCPKtLWF9FJ5nx:jbkyYx",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-dependencies"
-                    ".c2a178b62db60612f924426698ab56c7.js "
-                    "96:vNDJD3yxVai4mPgq0ZVGpVoVwCQyX/t8lm/+vupJ+Pk+8Ttl/dlfc1OxANG6UMZr:PyxIi4mPgq0Z+2yCQc1n2v4J"
-                    "+PkPTH/K",
-                    "https://www.splunk.com//etc.clientlibs/clientlibs/granite/jquery/granite/csrf"
-                    ".a9dcac4698709ca8e1cbc88363cf0793.js "
-                    "96:ZFJKo2ySGtRayFq+dlSFpZhV2JeAUaOQC6W6SMWs0+ZZsCympEo0AL0cu0J8F09C:ZFsESGtRJFwHrVdyCv7gsfc4Fva"
-                    "+06Z",
-                    "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-site"
-                    ".8bd613922c8f61d6eb3f689208b118df.js "
-                    "3072:oQuYyjdB4OurrMcSs0XDBjlc02yB26mn1dSHq79kQCKPWRiZLcPKR7wPKGbPV:3Ss0XDBjlc02yB268ULiZLcPK6",
-                    "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js "
-                    "384:TRFZ2wWtdbD5ABwXwLrekrff8eTr+xITxMcpn9LuJPvV/:T8wAD5ABwXw+krfflyxUxxn96/",
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-jquery"
+                        ".9283f4431df92f66f6d0e4cb812e6d1a.js "
+                        "3072:zbPxwcv91BspLL8+SmBQ47GKSO3jgD18bg5GmLeaYUs9sqXTW:zbPGK91W58EBQ47GKwFpqa"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-auth"
+                        ".bc4fb52047c0100e3dcd2397929bb314.js "
+                        "384:5eoYvNn5OW1sjvL+FBpfHmMAb49kYF5kzNU0au1U8s2S8WxR:5eoFW1s2FCZY0zNU0au1U8s58W7"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/global-nav/header/v2"
+                        "/header/clientlibs.8664993d1a4d1463d65aaef0982a8cc0.js "
+                        "1536:YC75aSHV+seuA9BzaPmWAOK8jO7DBXU+Bz7u9JwiSN1tD+f50XaPL/jrb3NSt6RZ:Y8aSHoCPOJvc0Kfp"
+                    ),
+                    (
+                        "https://d38eume8qu1hmc.cloudfront.net/1.1.31/searchBar.js "
+                        "6144:piTkeBNDCvNXAA31LS1oItqb9HAgi30xciPIGIzkLiOnDo1ag+qkq5RbESuOERjh:YTky5+AAWQ941X+qvtHuOERjww"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/pushdown-banner/v1"
+                        "/pushdown-banner/clientlibs.9d9c94aff11885388922b0b1db36556f.js "
+                        "768:YJH0qaNOwJy3sWqhbXsF9abQmyalGwBk6qeMO6+TVV5RxKtjt:Y50MwJLbXKabQbwB/bVngtB"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/text-image/v1/text-image"
+                        "/clientlibs.a847dd701b48fea033ef33984f557bd0.js "
+                        "96:XR5D9s2wSvGLFyXmDMyXH6+FFQ+JyCYRMl64SSaAcVgbm59N+zSXVn6mbadBckQT:XpGLFcmgcfL7aAXeVxeM"
+                        "+dB3VsXAJQ"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/hero-component/v2/hero"
+                        "-component/clientlibs.6b0123845c17d0eb3f4aec4980acf88e.js "
+                        "48:kauEciSALzuerkIzSsE8rdQZMgPij4sz6MQZMgPiW:d5hAt8rdyXWFzXyXd"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/flex-container/v1/flex"
+                        "-container/clientlibs.4e1e7d39f04680b56d046213688df763.js "
+                        "384:CJQP7PBDj5HZjLb+RrLG5lFiBxQfWWM3CuEnrd8xkwBV8MX:YQP7PB/zEcfNrd8xkgVhX"
+                    ),
+                    (
+                        "https://unpkg.com/@rive-app/canvas@2.9.1 "
+                        "1536:esSoVMmqGTiqbKU93SCDimoz8hJIT1xbGb303U3WD3m3f3Sh3x3D53jyf3E333Hj:vSofTiq+U9izmoa+lFo0j"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-marketecture"
+                        ".a534be5fb908b6b06f3c77a6251d48aa.js "
+                        "384:zelNgTcsmDKpHbjSi0jOT0yRFfitZtKlXkTb3H6EqswnYLxT/mfBOLEfLoY2tgnp:UycsKmiFK+TbX0YLxTuBO2S6"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/splunk-quotes/v1/splunk"
+                        "-quotes/clientlibs.5bdd1e30a35075e6a2ca0793e28257d9.js "
+                        "48:k274DNSDgPyuf/qBBbT4NsTh+pk5zSsMfQZMgPMy4mHZz41TQZM2MQZMgPfp7:F70sDgPyo/qzQNwayXF5HeNyeyXfN"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/splunk-data-outcomes/v1"
+                        "/splunk-data-outcomes/clientlibs.bf7a863b891b8df36ccd616044faf65e.js "
+                        "96:tCZ+yXWPfXK39LJvfRy1165tfcdESnH0myAJueENWNc4MpBLJQg0YNjUBIRfHyX1:JcWXXK39LJHRI67uZbnMpxesfHc1"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/customer-quote/v1/customer"
+                        "-quote/clientlibs.90f0e3e8567d8f2b7bbe78458c45bb62.js "
+                        "384:+76h3z1dRfVK8+cYQqPbfqhBOwqq4CJK2kCFBicK0eXw9SkJANOzy23aty:i6lhdRfVKlctYsBir0eXwbQOzymuy"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/socialband/v1/socialband"
+                        "/clientlibs.028e32b1783ebdfe5039af1b1e2282c4.js "
+                        "768:8pWulcGCskxhw9pDSYnlzvUvX9u5TcVKQF5L44GdE7aXXf+A7O:8pWuW8zvRcVGdESGA7O"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/components/content/global-nav/footer/v1"
+                        "/footer/clientlibs.392b4d95da7ee637b9828f935687561d.js "
+                        "768:BpX2dv/QqrMhF0q4PocSXlWWp/kZub8C6:Bpm/QqrMhFzt/kUIC6"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-vendors"
+                        ".1664924506edd458286f23cf229b65cf.js "
+                        "49152:J9Xgr4tc5rXYxH9Afvc/L6X81KJJYo4EcoONAYmSvQkXkyp3d0qCPKtLWF9FJ5nx:jbkyYx"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-dependencies"
+                        ".c2a178b62db60612f924426698ab56c7.js "
+                        "96:vNDJD3yxVai4mPgq0ZVGpVoVwCQyX/t8lm/+vupJ+Pk+8Ttl/dlfc1OxANG6UMZr:PyxIi4mPgq0Z+2yCQc1n2v4J"
+                        "+PkPTH/K"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/clientlibs/granite/jquery/granite/csrf"
+                        ".a9dcac4698709ca8e1cbc88363cf0793.js "
+                        "96:ZFJKo2ySGtRayFq+dlSFpZhV2JeAUaOQC6W6SMWs0+ZZsCympEo0AL0cu0J8F09C:ZFsESGtRJFwHrVdyCv7gsfc4Fva"
+                        "+06Z"
+                    ),
+                    (
+                        "https://www.splunk.com//etc.clientlibs/splunk/core/clientlibs/clientlib-site"
+                        ".8bd613922c8f61d6eb3f689208b118df.js "
+                        "3072:oQuYyjdB4OurrMcSs0XDBjlc02yB26mn1dSHq79kQCKPWRiZLcPKR7wPKGbPV:3Ss0XDBjlc02yB268ULiZLcPK6"
+                    ),
+                    (
+                        "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js "
+                        "384:TRFZ2wWtdbD5ABwXwLrekrff8eTr+xITxMcpn9LuJPvV/:T8wAD5ABwXw+krfflyxUxxn96/"
+                    ),
                 ],
                 "language": ["English"],
                 "onion": [],
