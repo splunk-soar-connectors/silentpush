@@ -136,7 +136,7 @@ class SilentpushUtils:
                 return RetVal(phantom.APP_SUCCESS, resp_json)
 
         if self._connector.get_action_identifier() == "get_data_export":
-            if 400 == r.status_code:
+            if r.status_code == 400:
                 if isinstance(resp_json, dict) and error_path:
                     return RetVal(
                         action_result.set_status(

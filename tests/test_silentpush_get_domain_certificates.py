@@ -22,7 +22,6 @@ from silentpush_connector import SilentpushConnector
 
 from . import silentpush_constant, silentpush_responses
 
-
 DOMAIN = "silentpush.com"
 
 

@@ -23,7 +23,6 @@ from phantom.action_result import ActionResult
 
 from silentpush_utils import RetVal, SilentpushUtils, Validator
 
-
 PARAM_VALUE = "{{param_value}}"
 
 

@@ -15,7 +15,6 @@
 
 import encryption_helper
 
-
 JSON_CONTENT_TYPE = "application/json"
 DEFAULT_ASSET_ID = "20000"
 DEFAULT_JSON_HEADERS = {"Content-Type": JSON_CONTENT_TYPE}

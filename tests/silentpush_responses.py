@@ -15,7 +15,6 @@
 
 from . import silentpush_constant
 
-
 LIST_DOMAIN_INFORMATION_DOMAIN_VALID_RESP = {
     "status_code": 200,
     "error": None,

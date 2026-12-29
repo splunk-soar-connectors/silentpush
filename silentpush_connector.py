@@ -27,7 +27,6 @@ import silentpush_consts as consts
 from actions import BaseAction
 from silentpush_utils import SilentpushUtils, Validator
 
-
 ACTION_MODULES = {
     "test_connectivity": "actions.silentpush_test_connectivity",
     "list_domain_information": "actions.silentpush_list_domain_information",

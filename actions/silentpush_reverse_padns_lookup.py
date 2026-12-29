@@ -140,7 +140,7 @@ class ReversePadnsLookup(BaseAction):
                 if (clean_sort := sort.strip())
             ]
 
-            if len(sort_list):
+            if sort_list:
                 self._param["sort"] = "&sort=".join(sort_list)
             else:
                 del self._param["sort"]

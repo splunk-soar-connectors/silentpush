@@ -22,7 +22,6 @@ from silentpush_connector import SilentpushConnector
 
 from . import silentpush_constant, silentpush_responses
 
-
 DOMAIN_REGEX = "^sil[[:alpha:]]{3}\\.[a-z]{2,}$"
 SORT = "last_seen/desc"
 INVALID_VALUE_LIST = "{'ok': True}"
