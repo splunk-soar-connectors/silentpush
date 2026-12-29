@@ -19,7 +19,7 @@ from urllib.parse import urlencode
 
 import phantom.app as phantom
 import phantom.rules as ph_rules
-from phantom.vault import Vault as Vault
+from phantom.vault import Vault
 from phantom_common import paths
 
 import silentpush_consts as consts
