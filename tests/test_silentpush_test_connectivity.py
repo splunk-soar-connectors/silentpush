@@ -30,7 +30,10 @@ class TestConnectivityAction(unittest.TestCase):
     def setUp(self):
         self.connector = SilentpushConnector()
         self.test_json = dict(silentpush_constant.TEST_JSON)
-        self.test_json["config"] = {**self.test_json["config"], **silentpush_constant.APIKEY_AUTH_CONFIG}
+        self.test_json["config"] = {
+            **self.test_json["config"],
+            **silentpush_constant.APIKEY_AUTH_CONFIG,
+        }
         self.test_json.update({"action": "test connectivity", "identifier": "test_connectivity"})
 
         return super().setUp()

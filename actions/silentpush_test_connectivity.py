@@ -49,7 +49,12 @@ class TestConnectivity(BaseAction):
 
     def __make_rest_call(self, url, method, headers=None, param=None, body=None):
         """Invoke reset API."""
-        args = {"endpoint": url, "action_result": self._action_result, "method": method.lower(), "headers": headers or {}}
+        args = {
+            "endpoint": url,
+            "action_result": self._action_result,
+            "method": method.lower(),
+            "headers": headers or {},
+        }
 
         return self._connector.util.make_rest_call(**args)
 

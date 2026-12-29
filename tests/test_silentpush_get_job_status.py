@@ -32,7 +32,9 @@ class SilentpushAction(unittest.TestCase):
         self.test_json = dict(silentpush_constant.TEST_JSON)
         self.test_json["config"] = {**self.test_json["config"], **{}}
         self.test_json.update({"action": "get job status", "identifier": "get_job_status"})
-        self.run_job_endpoint = consts.GET_JOB_STATUS_ENDPOINT.replace("{{job_id}}", "6bd0ba36-9f30-4beb-8a7a-164123ecdc30")
+        self.run_job_endpoint = consts.GET_JOB_STATUS_ENDPOINT.replace(
+            "{{job_id}}", "6bd0ba36-9f30-4beb-8a7a-164123ecdc30"
+        )
 
         return super().setUp()
 
@@ -41,7 +43,13 @@ class SilentpushAction(unittest.TestCase):
 
         Patch the get() to run job.
         """
-        self.test_json["parameters"] = [{"job_id": "6bd0ba36-9f30-4beb-8a7a-164123ecdc30", "max_wait": 25, "result_type": "Status"}]
+        self.test_json["parameters"] = [
+            {
+                "job_id": "6bd0ba36-9f30-4beb-8a7a-164123ecdc30",
+                "max_wait": 25,
+                "result_type": "Status",
+            }
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
@@ -65,7 +73,13 @@ class SilentpushAction(unittest.TestCase):
 
         Patch the get() to run job.
         """
-        self.test_json["parameters"] = [{"job_id": "6bd0ba36-9f30-4beb-8a7a-164123ecdc30", "max_wait": 25, "result_type": "Status"}]
+        self.test_json["parameters"] = [
+            {
+                "job_id": "6bd0ba36-9f30-4beb-8a7a-164123ecdc30",
+                "max_wait": 25,
+                "result_type": "Status",
+            }
+        ]
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
@@ -89,7 +103,13 @@ class SilentpushAction(unittest.TestCase):
 
         Patch the get() to run job.
         """
-        self.test_json["parameters"] = [{"job_id": "6bd0ba36-9f30-4beb-8a7a-164123ecdc30", "max_wait": -10, "result_type": "Status"}]
+        self.test_json["parameters"] = [
+            {
+                "job_id": "6bd0ba36-9f30-4beb-8a7a-164123ecdc30",
+                "max_wait": -10,
+                "result_type": "Status",
+            }
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -102,7 +122,13 @@ class SilentpushAction(unittest.TestCase):
 
         Patch the get() to run job.
         """
-        self.test_json["parameters"] = [{"job_id": "6bd0ba36-9f30-4beb-8a7a-164123ecdc30", "max_wait": 25, "result_type": "{'ok': True}"}]
+        self.test_json["parameters"] = [
+            {
+                "job_id": "6bd0ba36-9f30-4beb-8a7a-164123ecdc30",
+                "max_wait": 25,
+                "result_type": "{'ok': True}",
+            }
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

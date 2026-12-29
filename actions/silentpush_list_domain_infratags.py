@@ -35,7 +35,9 @@ class ListDomainInfratags(BaseAction):
         Step 6: Invoke API
         Step 7: Handle the response
         """
-        self._connector.save_progress(consts.EXECUTION_START_MESSAGE.format("list_domain_infratags"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MESSAGE.format("list_domain_infratags")
+        )
 
         ret_val = self.__validate_params()
         if phantom.is_fail(ret_val):
@@ -45,22 +47,33 @@ class ListDomainInfratags(BaseAction):
         request_body = self.__get_request_body()
         endpoint, method = self.__get_request_url_and_method()
 
-        ret_val, response = self.__make_rest_call(url=endpoint, method=method, param=query_params, body=request_body)
+        ret_val, response = self.__make_rest_call(
+            url=endpoint, method=method, param=query_params, body=request_body
+        )
 
         return self.__handle_response(ret_val, response)
 
     def __validate_params(self):
         """Validate parameters."""
-        domains = [final_domain for domain in self._param["domains"].split(",") if (final_domain := domain.strip())]
+        domains = [
+            final_domain
+            for domain in self._param["domains"].split(",")
+            if (final_domain := domain.strip())
+        ]
 
         if not domains:
-            return self._action_result.set_status(phantom.APP_ERROR, "Please provide a valid list of domains")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Please provide a valid list of domains"
+            )
 
         self._param["domains"] = domains
 
         if "mode" in self._param:
             ret_val, value = self._connector.validator.validate_dropdown(
-                self._action_result, self._param.get("mode"), "mode", consts.LIST_DOMAIN_INFRATAGS_MODE_OPTIONS
+                self._action_result,
+                self._param.get("mode"),
+                "mode",
+                consts.LIST_DOMAIN_INFRATAGS_MODE_OPTIONS,
             )
 
             if not ret_val:
@@ -70,7 +83,10 @@ class ListDomainInfratags(BaseAction):
 
         if "match" in self._param:
             ret_val, value = self._connector.validator.validate_dropdown(
-                self._action_result, self._param.get("match"), "match", consts.LIST_DOMAIN_INFRATAGS_MATCH_OPTIONS
+                self._action_result,
+                self._param.get("match"),
+                "match",
+                consts.LIST_DOMAIN_INFRATAGS_MATCH_OPTIONS,
             )
 
             if not ret_val:
@@ -79,7 +95,9 @@ class ListDomainInfratags(BaseAction):
             self._param["match"] = value
 
         if "clusters" in self._param:
-            ret_val, value = self._connector.validator.validate_boolean(self._action_result, self._param.get("clusters"), "clusters")
+            ret_val, value = self._connector.validator.validate_boolean(
+                self._action_result, self._param.get("clusters"), "clusters"
+            )
 
             if not ret_val:
                 return ret_val
@@ -106,7 +124,9 @@ class ListDomainInfratags(BaseAction):
         allow_empty = {}
         default_values = {}
 
-        return self._connector.util.generate_json_body(body, allow_none, allow_empty, self._param, default_values)
+        return self._connector.util.generate_json_body(
+            body, allow_none, allow_empty, self._param, default_values
+        )
 
     def __get_request_url_and_method(self):
         """Get request endpoint and method."""
@@ -116,7 +136,12 @@ class ListDomainInfratags(BaseAction):
 
     def __make_rest_call(self, url, method, headers=None, param=None, body=None):
         """Invoke API."""
-        args = {"endpoint": url, "action_result": self._action_result, "method": method.lower(), "headers": headers or {}}
+        args = {
+            "endpoint": url,
+            "action_result": self._action_result,
+            "method": method.lower(),
+            "headers": headers or {},
+        }
 
         if param:
             args["endpoint"] = f"{args['endpoint']}?{urlencode(param)}"
@@ -136,4 +161,6 @@ class ListDomainInfratags(BaseAction):
         summary = {"total_infratags": len(response.get("response", {}).get("infratags", []))}
         self._action_result.update_summary(summary)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_DOMAIN_INFRATAGS_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_DOMAIN_INFRATAGS_SUCCESS_RESPONSE
+        )

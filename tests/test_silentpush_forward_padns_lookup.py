@@ -35,9 +35,16 @@ class SilentpushAction(unittest.TestCase):
     def setUp(self):
         self.connector = SilentpushConnector()
         self.test_json = dict(silentpush_constant.TEST_JSON)
-        self.test_json["config"] = {**self.test_json["config"], **silentpush_constant.APIKEY_AUTH_CONFIG}
-        self.test_json.update({"action": "forward padns lookup", "identifier": "forward_padns_lookup"})
-        self.run_job_endpoint = consts.FORWARD_PADNS_LOOKUP_ENDPOINT.replace("{{qtype}}", "a").replace("{{qname}}", "8.8.8.8")
+        self.test_json["config"] = {
+            **self.test_json["config"],
+            **silentpush_constant.APIKEY_AUTH_CONFIG,
+        }
+        self.test_json.update(
+            {"action": "forward padns lookup", "identifier": "forward_padns_lookup"}
+        )
+        self.run_job_endpoint = consts.FORWARD_PADNS_LOOKUP_ENDPOINT.replace(
+            "{{qtype}}", "a"
+        ).replace("{{qname}}", "8.8.8.8")
 
         return super().setUp()
 
@@ -71,7 +78,9 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.FORWARD_PADNS_LOOKUP_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.FORWARD_PADNS_LOOKUP_VALID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -437,7 +446,9 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.FORWARD_PADNS_LOOKUP_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.FORWARD_PADNS_LOOKUP_VALID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

@@ -51,7 +51,9 @@ class GetJobStatus(BaseAction):
     def __validate_params(self):
         """Validate parameters"""
         if "max_wait" in self._param:
-            ret_val, value = self._connector.validator.validate_integer(self._action_result, self._param.get("max_wait"), "max_wait")
+            ret_val, value = self._connector.validator.validate_integer(
+                self._action_result, self._param.get("max_wait"), "max_wait"
+            )
 
             if not ret_val:
                 return ret_val
@@ -60,7 +62,10 @@ class GetJobStatus(BaseAction):
 
         if "result_type" in self._param:
             ret_val, value = self._connector.validator.validate_dropdown(
-                self._action_result, self._param.get("result_type"), "result_type", consts.GET_JOB_STATUS_RESULT_TYPE_OPTIONS
+                self._action_result,
+                self._param.get("result_type"),
+                "result_type",
+                consts.GET_JOB_STATUS_RESULT_TYPE_OPTIONS,
             )
 
             if not ret_val:
@@ -90,13 +95,21 @@ class GetJobStatus(BaseAction):
 
         endpoint = consts.GET_JOB_STATUS_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 
     def __make_rest_call(self, url, method, headers=None, param=None, body=None):
         """Invoke API"""
-        args = {"endpoint": url, "action_result": self._action_result, "method": method.lower(), "headers": headers or {}}
+        args = {
+            "endpoint": url,
+            "action_result": self._action_result,
+            "method": method.lower(),
+            "headers": headers or {},
+        }
 
         if param:
             args["endpoint"] = f"{args['endpoint']}?{urlencode(param)}"

@@ -102,7 +102,9 @@ class DomainSearch(BaseAction):
             self._param["skip"] = value
 
         if "limit" in self._param:
-            ret_val, value = self._connector.validator.validate_integer(self._action_result, self._param.get("limit"), "limit")
+            ret_val, value = self._connector.validator.validate_integer(
+                self._action_result, self._param.get("limit"), "limit"
+            )
 
             if not ret_val:
                 return ret_val
@@ -140,7 +142,10 @@ class DomainSearch(BaseAction):
 
         endpoint = consts.DOMAIN_SEARCH_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 

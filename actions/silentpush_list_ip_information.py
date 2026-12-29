@@ -65,7 +65,9 @@ class ListIpInformation(BaseAction):
         ips = [final_ip for ip in self._param["ips"].split(",") if (final_ip := ip.strip())]
 
         if not ips:
-            return self._action_result.set_status(phantom.APP_ERROR, "Please provide a valid list of IPs")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Please provide a valid list of IPs"
+            )
 
         for ip in ips:
             if self.__valid_ip_address(ip) == "IPv4":
@@ -92,11 +94,15 @@ class ListIpInformation(BaseAction):
 
         body["ips"] = self._param[resource]
 
-        return self._connector.util.generate_json_body(body, allow_none, allow_empty, self._param, default_values)
+        return self._connector.util.generate_json_body(
+            body, allow_none, allow_empty, self._param, default_values
+        )
 
     def __get_request_url_and_method(self, resource):
         """Get request endpoint and method."""
-        endpoint = consts.LIST_IP_INFORMATION_ENDPOINT.replace("{{resource}}", quote(str(resource), safe="").replace(".", "%2E"))
+        endpoint = consts.LIST_IP_INFORMATION_ENDPOINT.replace(
+            "{{resource}}", quote(str(resource), safe="").replace(".", "%2E")
+        )
 
         return endpoint, "post"
 
@@ -122,7 +128,9 @@ class ListIpInformation(BaseAction):
             request_body = self.__get_request_body("ipv4")
             endpoint, method = self.__get_request_url_and_method("ipv4")
 
-            ret_val, ipv4_response = self.__make_rest_call(url=endpoint, method=method, body=request_body)
+            ret_val, ipv4_response = self.__make_rest_call(
+                url=endpoint, method=method, body=request_body
+            )
 
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status(), None, None
@@ -131,7 +139,9 @@ class ListIpInformation(BaseAction):
             request_body = self.__get_request_body("ipv6")
             endpoint, method = self.__get_request_url_and_method("ipv6")
 
-            ret_val, ipv6_response = self.__make_rest_call(url=endpoint, method=method, body=request_body)
+            ret_val, ipv6_response = self.__make_rest_call(
+                url=endpoint, method=method, body=request_body
+            )
 
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status(), None, None
@@ -161,4 +171,6 @@ class ListIpInformation(BaseAction):
         """Process response received from the third party API."""
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_LIST_DOMAIN_INFO_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_LIST_DOMAIN_INFO_SUCCESS_RESPONSE
+        )

@@ -29,8 +29,13 @@ class SilentpushAction(unittest.TestCase):
     def setUp(self):
         self.connector = SilentpushConnector()
         self.test_json = dict(silentpush_constant.TEST_JSON)
-        self.test_json["config"] = {**self.test_json["config"], **silentpush_constant.APIKEY_AUTH_CONFIG}
-        self.test_json.update({"action": "live url screenshot", "identifier": "live_url_screenshot"})
+        self.test_json["config"] = {
+            **self.test_json["config"],
+            **silentpush_constant.APIKEY_AUTH_CONFIG,
+        }
+        self.test_json.update(
+            {"action": "live url screenshot", "identifier": "live_url_screenshot"}
+        )
         self.run_job_endpoint = consts.LIVE_URL_SCREENSHOT_ENDPOINT
 
         return super().setUp()
@@ -48,18 +53,29 @@ class SilentpushAction(unittest.TestCase):
             url = args[0] if args else kwargs.get("url", "")
             if "https://api.silentpush.com" in url:
                 return MockResponse(
-                    status_code=200, headers=silentpush_constant.DEFAULT_JSON_HEADERS, text=silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+                    status_code=200,
+                    headers=silentpush_constant.DEFAULT_JSON_HEADERS,
+                    text=silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP,
                 )
             else:
                 return MockResponse(
-                    status_code=200, headers=silentpush_constant.DEFAULT_IMAGE_HEADERS, content=silentpush_responses.IMAGE_RESPONSE
+                    status_code=200,
+                    headers=silentpush_constant.DEFAULT_IMAGE_HEADERS,
+                    content=silentpush_responses.IMAGE_RESPONSE,
                 )
 
         mock_get.side_effect = mock_get_response
 
-        with patch("phantom.rules.vault_add") as mock_vault_add, patch("phantom.rules.vault_info") as mock_vault_info:
+        with (
+            patch("phantom.rules.vault_add") as mock_vault_add,
+            patch("phantom.rules.vault_info") as mock_vault_info,
+        ):
             # Mock the return values of ph_rules.vault_add() and ph_rules.vault_info()
-            mock_vault_add.return_value = (True, "Success", "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb")  # pragma: allowlist secret
+            mock_vault_add.return_value = (
+                True,
+                "Success",
+                "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb",  # pragma: allowlist secret
+            )
             mock_vault_info.return_value = (True, "meta_info", silentpush_responses.VAULT_META_INFO)
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
@@ -93,7 +109,9 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -114,18 +132,29 @@ class SilentpushAction(unittest.TestCase):
             url = args[0] if args else kwargs.get("url", "")
             if "https://api.silentpush.com" in url:
                 return MockResponse(
-                    status_code=200, headers=silentpush_constant.DEFAULT_JSON_HEADERS, text=silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+                    status_code=200,
+                    headers=silentpush_constant.DEFAULT_JSON_HEADERS,
+                    text=silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP,
                 )
             else:
                 return MockResponse(
-                    status_code=400, headers=silentpush_constant.DEFAULT_IMAGE_HEADERS, content=silentpush_responses.IMAGE_RESPONSE
+                    status_code=400,
+                    headers=silentpush_constant.DEFAULT_IMAGE_HEADERS,
+                    content=silentpush_responses.IMAGE_RESPONSE,
                 )
 
         mock_get.side_effect = mock_get_response
 
-        with patch("phantom.rules.vault_add") as mock_vault_add, patch("phantom.rules.vault_info") as mock_vault_info:
+        with (
+            patch("phantom.rules.vault_add") as mock_vault_add,
+            patch("phantom.rules.vault_info") as mock_vault_info,
+        ):
             # Mock the return values of ph_rules.vault_add() and ph_rules.vault_info()
-            mock_vault_add.return_value = (True, "Success", "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb")  # pragma: allowlist secret
+            mock_vault_add.return_value = (
+                True,
+                "Success",
+                "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb",  # pragma: allowlist secret
+            )
             mock_vault_info.return_value = (True, "meta_info", silentpush_responses.VAULT_META_INFO)
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
@@ -159,12 +188,18 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+        )
         mock_get.return_value.content = silentpush_responses.IMAGE_RESPONSE
 
         with patch("phantom.rules.vault_add") as mock_vault_add:
             # Mock the return values of ph_rules.vault_add() and ph_rules.vault_info()
-            mock_vault_add.return_value = (False, "Success", "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb")  # pragma: allowlist secret
+            mock_vault_add.return_value = (
+                False,
+                "Success",
+                "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb",  # pragma: allowlist secret
+            )
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
@@ -182,12 +217,21 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+        )
         mock_get.return_value.content = silentpush_responses.IMAGE_RESPONSE
 
-        with patch("phantom.rules.vault_add") as mock_vault_add, patch("phantom.rules.vault_info") as mock_vault_info:
+        with (
+            patch("phantom.rules.vault_add") as mock_vault_add,
+            patch("phantom.rules.vault_info") as mock_vault_info,
+        ):
             # Mock the return values of ph_rules.vault_add() and ph_rules.vault_info()
-            mock_vault_add.return_value = (True, "Success", "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb")  # pragma: allowlist secret
+            mock_vault_add.return_value = (
+                True,
+                "Success",
+                "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb",  # pragma: allowlist secret
+            )
             mock_vault_info.return_value = (True, "meta_info", "")
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
@@ -206,7 +250,9 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.LIVE_URL_SCREENSHOT_VALID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -224,7 +270,9 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = {"response": {"screenshot": {"message": "error message"}}}
+        mock_get.return_value.json.return_value = {
+            "response": {"screenshot": {"message": "error message"}}
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

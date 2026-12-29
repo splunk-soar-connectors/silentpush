@@ -124,7 +124,9 @@ class ReversePadnsLookup(BaseAction):
             self._param["skip"] = value
 
         if "limit" in self._param:
-            ret_val, value = self._connector.validator.validate_integer(self._action_result, self._param.get("limit"), "limit")
+            ret_val, value = self._connector.validator.validate_integer(
+                self._action_result, self._param.get("limit"), "limit"
+            )
 
             if not ret_val:
                 return ret_val
@@ -132,7 +134,11 @@ class ReversePadnsLookup(BaseAction):
             self._param["limit"] = value
 
         if "sort" in self._param:
-            sort_list = [clean_sort for sort in self._param.get("sort", "").split(",") if (clean_sort := sort.strip())]
+            sort_list = [
+                clean_sort
+                for sort in self._param.get("sort", "").split(",")
+                if (clean_sort := sort.strip())
+            ]
 
             if len(sort_list):
                 self._param["sort"] = "&sort=".join(sort_list)
@@ -184,7 +190,10 @@ class ReversePadnsLookup(BaseAction):
 
         endpoint = consts.REVERSE_PADNS_LOOKUP_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 
@@ -211,4 +220,6 @@ class ReversePadnsLookup(BaseAction):
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_REVERSE_LOOKUP_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_REVERSE_LOOKUP_SUCCESS_RESPONSE
+        )

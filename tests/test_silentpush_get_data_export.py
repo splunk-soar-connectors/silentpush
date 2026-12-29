@@ -30,7 +30,10 @@ class SilentpushAction(unittest.TestCase):
     def setUp(self):
         self.connector = SilentpushConnector()
         self.test_json = dict(silentpush_constant.TEST_JSON)
-        self.test_json["config"] = {**self.test_json["config"], **silentpush_constant.APIKEY_AUTH_CONFIG}
+        self.test_json["config"] = {
+            **self.test_json["config"],
+            **silentpush_constant.APIKEY_AUTH_CONFIG,
+        }
         self.test_json.update({"action": "get data export", "identifier": "get_data_export"})
 
         return super().setUp()
@@ -41,20 +44,28 @@ class SilentpushAction(unittest.TestCase):
         Patch the get() to run job.
         """
         self.test_json["parameters"] = [
-            {"feed_url": "https://app.silentpush.com/app/v1/export/organization-exports/294ed3e2-112d-424e-9a93-9e4e1a071f98_indicators.csv"}
+            {
+                "feed_url": "https://app.silentpush.com/app/v1/export/organization-exports/294ed3e2-112d-424e-9a93-9e4e1a071f98_indicators.csv"
+            }
         ]
 
         # Define the side_effect function
         def mock_vault_response(*args, **kwargs):
             return MockResponse(
-                status_code=200, headers={"Content-Type": "binary/octet-stream"}, text=silentpush_responses.GET_DATA_EXPORT_VALID_RESP
+                status_code=200,
+                headers={"Content-Type": "binary/octet-stream"},
+                text=silentpush_responses.GET_DATA_EXPORT_VALID_RESP,
             )
 
         mock_get.side_effect = mock_vault_response
 
         with patch("phantom.rules.vault_add") as mock_vault_add:
             # Mock the return values of ph_rules.vault_add() and ph_rules.vault_info()
-            mock_vault_add.return_value = (True, "Success", "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb")  # pragma: allowlist secret
+            mock_vault_add.return_value = (
+                True,
+                "Success",
+                "ba9d018bb2fb512b3fb58c4a015d804372c4f3cb",  # pragma: allowlist secret
+            )
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
@@ -74,12 +85,16 @@ class SilentpushAction(unittest.TestCase):
         Patch the get() to run job.
         """
         self.test_json["parameters"] = [
-            {"feed_url": "https://app.silentpush.com/app/v1/export/organization-exports/222222-2222-2222-2222-22222222222_indicators.txt"}
+            {
+                "feed_url": "https://app.silentpush.com/app/v1/export/organization-exports/222222-2222-2222-2222-22222222222_indicators.txt"
+            }
         ]
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.GET_EXPORT_DATA_INVALID_RESPONSE
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.GET_EXPORT_DATA_INVALID_RESPONSE
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -95,7 +110,9 @@ class SilentpushAction(unittest.TestCase):
 
     def test_get_data_export_rejects_untrusted_host(self, mock_get):
         """Reject an untrusted export origin before attaching the API key."""
-        self.test_json["parameters"] = [{"feed_url": "https://attacker.example/app/v1/export/feed.csv"}]
+        self.test_json["parameters"] = [
+            {"feed_url": "https://attacker.example/app/v1/export/feed.csv"}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

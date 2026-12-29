@@ -30,7 +30,10 @@ class SilentpushAction(unittest.TestCase):
     def setUp(self):
         self.connector = SilentpushConnector()
         self.test_json = dict(silentpush_constant.TEST_JSON)
-        self.test_json["config"] = {**self.test_json["config"], **silentpush_constant.APIKEY_AUTH_CONFIG}
+        self.test_json["config"] = {
+            **self.test_json["config"],
+            **silentpush_constant.APIKEY_AUTH_CONFIG,
+        }
         self.test_json.update({"action": "search scan data", "identifier": "search_scan_data"})
         self.run_job_endpoint = consts.SEARCH_SCAN_DATA_ENDPOINT
 
@@ -42,14 +45,25 @@ class SilentpushAction(unittest.TestCase):
         Patch the post() to run job.
         """
         self.test_json["parameters"] = [
-            {"skip": 1, "limit": 1, "with_metadata": True, "query": "domain = silentpush.com", "fields": "domain", "sort": "scan_date/asc"}
+            {
+                "skip": 1,
+                "limit": 1,
+                "with_metadata": True,
+                "query": "domain = silentpush.com",
+                "fields": "domain",
+                "sort": "scan_date/asc",
+            }
         ]
 
         mock_post.return_value.status_code = 200
         mock_post.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
         mock_post.return_value.json.return_value = silentpush_responses.SEARCH_SCAN_DATA_VALID_RESP
 
-        req_data = {"query": "domain = silentpush.com", "fields": ["domain"], "sort": ["scan_date/asc"]}
+        req_data = {
+            "query": "domain = silentpush.com",
+            "fields": ["domain"],
+            "sort": ["scan_date/asc"],
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -71,14 +85,25 @@ class SilentpushAction(unittest.TestCase):
         Patch the post() to run job.
         """
         self.test_json["parameters"] = [
-            {"skip": 1, "limit": 1, "with_metadata": True, "query": "domain_inv = silentpush.com", "fields": "domain", "sort": "scan_date/asc"}
+            {
+                "skip": 1,
+                "limit": 1,
+                "with_metadata": True,
+                "query": "domain_inv = silentpush.com",
+                "fields": "domain",
+                "sort": "scan_date/asc",
+            }
         ]
 
         mock_post.return_value.status_code = 400
         mock_post.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
         mock_post.return_value.json.return_value = silentpush_constant.MISSING_REQUIRED_PARAMETER
 
-        req_data = {"query": "domain_inv = silentpush.com", "fields": ["domain"], "sort": ["scan_date/asc"]}
+        req_data = {
+            "query": "domain_inv = silentpush.com",
+            "fields": ["domain"],
+            "sort": ["scan_date/asc"],
+        }
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

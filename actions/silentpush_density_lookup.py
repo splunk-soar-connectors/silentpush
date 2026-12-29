@@ -95,7 +95,10 @@ class DensityLookup(BaseAction):
 
         endpoint = consts.DENSITY_LOOKUP_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 
@@ -121,4 +124,6 @@ class DensityLookup(BaseAction):
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_DENSITY_LOOKUP_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_DENSITY_LOOKUP_SUCCESS_RESPONSE
+        )

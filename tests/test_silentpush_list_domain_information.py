@@ -62,14 +62,21 @@ class SilentpushAction(unittest.TestCase):
         ]
 
         req_data = {"domains": ["google.com", "silentpush.com"]}
-        with patch("silentpush_utils.requests.post") as mock_post, patch("silentpush_utils.requests.get") as mock_get:
+        with (
+            patch("silentpush_utils.requests.post") as mock_post,
+            patch("silentpush_utils.requests.get") as mock_get,
+        ):
             mock_post.return_value.status_code = 200
             mock_post.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-            mock_post.return_value.json.return_value = silentpush_responses.LIST_DOMAIN_INFORMATION_DOMAIN_VALID_RESP
+            mock_post.return_value.json.return_value = (
+                silentpush_responses.LIST_DOMAIN_INFORMATION_DOMAIN_VALID_RESP
+            )
 
             mock_get.return_value.status_code = 200
             mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-            mock_get.return_value.json.return_value = silentpush_responses.LIST_DOMAIN_INFORMATION_WHOIS_VALID_RESP
+            mock_get.return_value.json.return_value = (
+                silentpush_responses.LIST_DOMAIN_INFORMATION_WHOIS_VALID_RESP
+            )
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
@@ -129,7 +136,9 @@ class SilentpushAction(unittest.TestCase):
         with patch("silentpush_utils.requests.post") as mock_post:
             mock_post.return_value.status_code = 400
             mock_post.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-            mock_post.return_value.json.return_value = silentpush_responses.LIST_DOMAIN_INFORMATION_DOMAIN_VALID_RESP
+            mock_post.return_value.json.return_value = (
+                silentpush_responses.LIST_DOMAIN_INFORMATION_DOMAIN_VALID_RESP
+            )
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
@@ -145,7 +154,13 @@ class SilentpushAction(unittest.TestCase):
                 json=req_data,
             )
 
-    @parameterized.expand([["silentpush.com", "test", False], ["silentpush.com", False, "test"], [",,,,", False, False]])
+    @parameterized.expand(
+        [
+            ["silentpush.com", "test", False],
+            ["silentpush.com", False, "test"],
+            [",,,,", False, False],
+        ]
+    )
     def test_list_domain_information_boolean_invalid(self, domains, risk_score, whois):
         """
         Test the invalid case for the list domain information action.

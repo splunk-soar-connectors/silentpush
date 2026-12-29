@@ -35,7 +35,9 @@ class GetAsnsSeenForDomain(BaseAction):
         Step 6: Invoke API
         Step 7: Handle the response
         """
-        self._connector.save_progress(consts.EXECUTION_START_MESSAGE.format("get_asns_seen_for_domain"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MESSAGE.format("get_asns_seen_for_domain")
+        )
 
         query_params = self.__get_query_params()
         endpoint, method = self.__get_request_url_and_method()
@@ -56,13 +58,21 @@ class GetAsnsSeenForDomain(BaseAction):
 
         endpoint = consts.GET_ASNS_SEEN_FOR_DOMAIN_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 
     def __make_rest_call(self, url, method, headers=None, param=None, body=None):
         """Invoke API"""
-        args = {"endpoint": url, "action_result": self._action_result, "method": method.lower(), "headers": headers or {}}
+        args = {
+            "endpoint": url,
+            "action_result": self._action_result,
+            "method": method.lower(),
+            "headers": headers or {},
+        }
 
         if param:
             args["endpoint"] = f"{args['endpoint']}?{urlencode(param)}"
@@ -77,4 +87,6 @@ class GetAsnsSeenForDomain(BaseAction):
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_GET_ASNS_SEEN_FOR_DOMAIN_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_GET_ASNS_SEEN_FOR_DOMAIN_SUCCESS_RESPONSE
+        )

@@ -88,7 +88,10 @@ class GetEnrichmentData(BaseAction):
 
         endpoint = consts.GET_ENRICHMENT_DATA_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 
@@ -117,7 +120,11 @@ class GetEnrichmentData(BaseAction):
 
         self._action_result.add_data(response)
 
-        summary = {"total_enrichment_data": len(response.get("response", {}).get("ip2asn", [])) or 1}
+        summary = {
+            "total_enrichment_data": len(response.get("response", {}).get("ip2asn", [])) or 1
+        }
         self._action_result.update_summary(summary)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_ENRICHMENT_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_ENRICHMENT_SUCCESS_RESPONSE
+        )

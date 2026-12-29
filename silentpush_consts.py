@@ -47,7 +47,9 @@ ACTION_GET_DATA_EXPORT_SUCCESS_RESPONSE = "Successfully downloaded feed data"
 ERROR_INVALID_INT_PARAM = "Please provide a valid integer value in the '{key}' parameter"
 ERROR_NEG_INT_PARAM = "Please provide a positive integer value in the '{key}' parameter"
 ERROR_INVALID_PARAM = "Please provide a valid value in the '{key}' parameter"
-ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 EMPTY_RESPONSE_STATUS_CODES = [200, 204]
 ERROR_INVALID_SELECTION = "Invalid '{0}' selected. Must be one of: {1}."
 ERROR_GENERAL_MESSAGE = "Status code: {0}, Data from server: {1}"
@@ -78,11 +80,19 @@ LIST_DOMAIN_INFRATAGS_ENDPOINT = "/api/v1/merge-api/explore/bulk/domain/infratag
 GET_ENRICHMENT_DATA_ENDPOINT = "/api/v1/merge-api/explore/enrich/{{resource}}/{{value}}"
 LIST_IP_INFORMATION_ENDPOINT = "/api/v1/merge-api/explore/bulk/ip2asn/{{resource}}"
 GET_ASN_REPUTATION_ENDPOINT = "/api/v1/merge-api/explore/ipreputation/history/asn/{{asn}}"
-GET_ASN_TAKEDOWN_REPUTATION_ENDPOINT = "/api/v1/merge-api/explore/takedownreputation/history/asn/{{asn}}"
+GET_ASN_TAKEDOWN_REPUTATION_ENDPOINT = (
+    "/api/v1/merge-api/explore/takedownreputation/history/asn/{{asn}}"
+)
 GET_IPV4_REPUTATION_ENDPOINT = "/api/v1/merge-api/explore/ipreputation/history/ipv4/{{ipv4}}"
 GET_JOB_STATUS_ENDPOINT = "/api/v1/merge-api/explore/job/{{job_id}}"
-GET_JOB_STATUS_RESULT_TYPE_OPTIONS = {"status": "status_only", "include metadata": "force_metadata_on", "exclude metadata": "force_metadata_off"}
-GET_NAMESERVER_REPUTATION_ENDPOINT = "/api/v1/merge-api/explore/nsreputation/history/nameserver/{{nameserver}}"
+GET_JOB_STATUS_RESULT_TYPE_OPTIONS = {
+    "status": "status_only",
+    "include metadata": "force_metadata_on",
+    "exclude metadata": "force_metadata_off",
+}
+GET_NAMESERVER_REPUTATION_ENDPOINT = (
+    "/api/v1/merge-api/explore/nsreputation/history/nameserver/{{nameserver}}"
+)
 GET_SUBNET_REPUTATION_ENDPOINT = "/api/v1/merge-api/explore/ipreputation/history/subnet/{{subnet}}"
 GET_ASNS_SEEN_FOR_DOMAIN_ENDPOINT = "/api/v1/merge-api/explore/padns/lookup/domain/asns/{{domain}}"
 FORWARD_PADNS_LOOKUP_ENDPOINT = "/api/v1/merge-api/explore/padns/lookup/query/{{qtype}}/{{qname}}"

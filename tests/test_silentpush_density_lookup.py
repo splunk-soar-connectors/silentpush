@@ -47,7 +47,9 @@ class SilentpushAction(unittest.TestCase):
         Patch the get() to run job.
         """
         self.test_json["parameters"] = [{"qtype": "NSSRV", "query": "1.1.1.1", "scope": "IP"}]
-        self.run_job_endpoint = self.run_job_endpoint.replace("{{qtype}}", "nssrv").replace("{{query}}", "1.1.1.1")
+        self.run_job_endpoint = self.run_job_endpoint.replace("{{qtype}}", "nssrv").replace(
+            "{{query}}", "1.1.1.1"
+        )
         scope = "ip"
 
         mock_get.return_value.status_code = 200
@@ -73,7 +75,9 @@ class SilentpushAction(unittest.TestCase):
         Patch the get() to run job.
         """
         self.test_json["parameters"] = [{"qtype": "NSSRV", "query": "1.1.1.1", "scope": "IP"}]
-        self.run_job_endpoint = self.run_job_endpoint.replace("{{qtype}}", "nssrv").replace("{{query}}", "1.1.1.1")
+        self.run_job_endpoint = self.run_job_endpoint.replace("{{qtype}}", "nssrv").replace(
+            "{{query}}", "1.1.1.1"
+        )
         scope = "ip"
 
         mock_get.return_value.status_code = 400

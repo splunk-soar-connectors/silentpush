@@ -81,7 +81,9 @@ class SilentpushConnector(BaseConnector):
             self.debug_print("Action not implemented")
             return phantom.APP_ERROR
 
-        import_module(action_name, package="actions")  # nosemgrep: action_name comes from the static ACTION_MODULES allowlist
+        import_module(
+            action_name, package="actions"
+        )  # nosemgrep: action_name comes from the static ACTION_MODULES allowlist
 
         base_action_sub_classes = BaseAction.__subclasses__()
         self.debug_print(f"Finding action module: {action_name}")
@@ -140,7 +142,9 @@ def main():  # pragma: no cover
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
@@ -173,7 +177,13 @@ def main():  # pragma: no cover
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=verify, data=data, headers=headers, timeout=consts.REQUEST_DEFAULT_TIMEOUT)
+            r2 = requests.post(
+                login_url,
+                verify=verify,
+                data=data,
+                headers=headers,
+                timeout=consts.REQUEST_DEFAULT_TIMEOUT,
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))

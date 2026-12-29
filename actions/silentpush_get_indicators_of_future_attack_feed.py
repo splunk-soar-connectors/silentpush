@@ -35,7 +35,9 @@ class GetFutureAttackFeed(BaseAction):
         Step 6: Invoke API
         Step 7: Handle the response
         """
-        self._connector.save_progress(consts.EXECUTION_START_MESSAGE.format("get_indicators_of_future_attack_feed"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MESSAGE.format("get_indicators_of_future_attack_feed")
+        )
 
         ret_val = self.__validate_params()
         if phantom.is_fail(ret_val):
@@ -51,7 +53,9 @@ class GetFutureAttackFeed(BaseAction):
     def __validate_params(self):
         """Validate parameters"""
         if "page_no" in self._param:
-            ret_val, value = self._connector.validator.validate_integer(self._action_result, self._param.get("page_no"), "page_no")
+            ret_val, value = self._connector.validator.validate_integer(
+                self._action_result, self._param.get("page_no"), "page_no"
+            )
 
             if not ret_val:
                 return ret_val
@@ -59,7 +63,9 @@ class GetFutureAttackFeed(BaseAction):
             self._param["page_no"] = value
 
         if "page_size" in self._param:
-            ret_val, value = self._connector.validator.validate_integer(self._action_result, self._param.get("page_size"), "page_size")
+            ret_val, value = self._connector.validator.validate_integer(
+                self._action_result, self._param.get("page_size"), "page_size"
+            )
 
             if not ret_val:
                 return ret_val
@@ -105,7 +111,12 @@ class GetFutureAttackFeed(BaseAction):
 
     def __make_rest_call(self, url, method, headers=None, param=None, body=None):
         """Invoke API"""
-        args = {"endpoint": url, "action_result": self._action_result, "method": method.lower(), "headers": headers or {}}
+        args = {
+            "endpoint": url,
+            "action_result": self._action_result,
+            "method": method.lower(),
+            "headers": headers or {},
+        }
 
         if param:
             args["endpoint"] = f"{args['endpoint']}?{urlencode(param)}"
@@ -120,4 +131,6 @@ class GetFutureAttackFeed(BaseAction):
         for item in response:
             self._action_result.add_data(item)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_FUTURE_ATTACK_FEED_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_FUTURE_ATTACK_FEED_SUCCESS_RESPONSE
+        )

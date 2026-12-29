@@ -45,7 +45,9 @@ class SearchScanData(BaseAction):
         request_body = self.__get_request_body()
         endpoint, method = self.__get_request_url_and_method()
 
-        ret_val, response = self.__make_rest_call(url=endpoint, method=method, param=query_params, body=request_body)
+        ret_val, response = self.__make_rest_call(
+            url=endpoint, method=method, param=query_params, body=request_body
+        )
 
         return self.__handle_response(ret_val, response)
 
@@ -53,7 +55,11 @@ class SearchScanData(BaseAction):
         """Validate parameters"""
         if "skip" in self._param:
             ret_val, value = self._connector.validator.validate_integer(
-                self._action_result, self._param.get("skip"), "skip", allow_zero=True, allow_negative=False
+                self._action_result,
+                self._param.get("skip"),
+                "skip",
+                allow_zero=True,
+                allow_negative=False,
             )
 
             if not ret_val:
@@ -76,12 +82,20 @@ class SearchScanData(BaseAction):
             self._param["query"] = value
 
         if "sort" in self._param:
-            sort_list = [clean_sort for sort in self._param["sort"].split(",") if (clean_sort := sort.strip())]
+            sort_list = [
+                clean_sort
+                for sort in self._param["sort"].split(",")
+                if (clean_sort := sort.strip())
+            ]
 
             self._param["sort"] = sort_list
 
         if "fields" in self._param:
-            fields_list = [clean_fields for fields in self._param["fields"].split(",") if (clean_fields := fields.strip())]
+            fields_list = [
+                clean_fields
+                for fields in self._param["fields"].split(",")
+                if (clean_fields := fields.strip())
+            ]
 
             self._param["fields"] = fields_list
 
@@ -110,7 +124,9 @@ class SearchScanData(BaseAction):
         allow_empty = {"query": "string"}
         default_values = {}
 
-        return self._connector.util.generate_json_body(body, allow_none, allow_empty, self._param, default_values)
+        return self._connector.util.generate_json_body(
+            body, allow_none, allow_empty, self._param, default_values
+        )
 
     def __get_request_url_and_method(self):
         """Get request endpoint and method"""
@@ -118,13 +134,21 @@ class SearchScanData(BaseAction):
 
         endpoint = consts.SEARCH_SCAN_DATA_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "post"
 
     def __make_rest_call(self, url, method, headers=None, param=None, body=None):
         """Invoke API"""
-        args = {"endpoint": url, "action_result": self._action_result, "method": method.lower(), "headers": headers or {}}
+        args = {
+            "endpoint": url,
+            "action_result": self._action_result,
+            "method": method.lower(),
+            "headers": headers or {},
+        }
 
         if param:
             args["endpoint"] = f"{args['endpoint']}?{urlencode(param)}"
@@ -142,4 +166,6 @@ class SearchScanData(BaseAction):
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_SEARCH_SCAN_DATA_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_SEARCH_SCAN_DATA_SUCCESS_RESPONSE
+        )

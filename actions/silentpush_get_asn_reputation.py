@@ -50,7 +50,9 @@ class GetAsnReputation(BaseAction):
 
     def __validate_params(self):
         """Validate parameters."""
-        ret_val, value = self._connector.validator.validate_integer(self._action_result, self._param.get("asn"), "asn")
+        ret_val, value = self._connector.validator.validate_integer(
+            self._action_result, self._param.get("asn"), "asn"
+        )
 
         if not ret_val:
             return ret_val
@@ -58,7 +60,9 @@ class GetAsnReputation(BaseAction):
         self._param["asn"] = value
 
         if "explain" in self._param:
-            ret_val, value = self._connector.validator.validate_boolean(self._action_result, self._param.get("explain"), "explain")
+            ret_val, value = self._connector.validator.validate_boolean(
+                self._action_result, self._param.get("explain"), "explain"
+            )
 
             if not ret_val:
                 return ret_val
@@ -66,7 +70,9 @@ class GetAsnReputation(BaseAction):
             self._param["explain"] = int(value)
 
         if "limit" in self._param:
-            ret_val, value = self._connector.validator.validate_integer(self._action_result, self._param.get("limit"), "limit")
+            ret_val, value = self._connector.validator.validate_integer(
+                self._action_result, self._param.get("limit"), "limit"
+            )
 
             if not ret_val:
                 return ret_val
@@ -92,13 +98,21 @@ class GetAsnReputation(BaseAction):
 
         endpoint = consts.GET_ASN_REPUTATION_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 
     def __make_rest_call(self, url, method, headers=None, param=None, body=None):
         """Invoke API."""
-        args = {"endpoint": url, "action_result": self._action_result, "method": method.lower(), "headers": headers or {}}
+        args = {
+            "endpoint": url,
+            "action_result": self._action_result,
+            "method": method.lower(),
+            "headers": headers or {},
+        }
 
         if param:
             args["endpoint"] = f"{args['endpoint']}?{urlencode(param)}"
@@ -113,7 +127,13 @@ class GetAsnReputation(BaseAction):
 
         self._action_result.add_data(response)
 
-        summary = {"total_asn_reputations": len(response.get("response", {}).get("asn_reputation_history", []))}
+        summary = {
+            "total_asn_reputations": len(
+                response.get("response", {}).get("asn_reputation_history", [])
+            )
+        }
         self._action_result.update_summary(summary)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_ASN_REPUTATION_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_ASN_REPUTATION_SUCCESS_RESPONSE
+        )

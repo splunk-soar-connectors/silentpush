@@ -30,7 +30,10 @@ class SilentpushAction(unittest.TestCase):
     def setUp(self):
         self.connector = SilentpushConnector()
         self.test_json = dict(silentpush_constant.TEST_JSON)
-        self.test_json["config"] = {**self.test_json["config"], **silentpush_constant.APIKEY_AUTH_CONFIG}
+        self.test_json["config"] = {
+            **self.test_json["config"],
+            **silentpush_constant.APIKEY_AUTH_CONFIG,
+        }
         self.test_json.update({"action": "get asn reputation", "identifier": "get_asn_reputation"})
         self.run_job_endpoint = consts.GET_ASN_REPUTATION_ENDPOINT.replace("{{asn}}", "1")
 

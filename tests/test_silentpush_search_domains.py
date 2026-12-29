@@ -30,7 +30,10 @@ class SilentpushAction(unittest.TestCase):
     def setUp(self):
         self.connector = SilentpushConnector()
         self.test_json = dict(silentpush_constant.TEST_JSON)
-        self.test_json["config"] = {**self.test_json["config"], **silentpush_constant.APIKEY_AUTH_CONFIG}
+        self.test_json["config"] = {
+            **self.test_json["config"],
+            **silentpush_constant.APIKEY_AUTH_CONFIG,
+        }
         self.test_json.update({"action": "search domains", "identifier": "search_domains"})
         self.run_job_endpoint = consts.DOMAIN_SEARCH_ENDPOINT
 

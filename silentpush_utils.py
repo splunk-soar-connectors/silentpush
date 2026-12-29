@@ -64,7 +64,9 @@ class SilentpushUtils:
                 elif len(e.args) == 1:
                     error_msg = e.args[0]
         except Exception as e:
-            self._connector.error_print(f"Error occurred while fetching exception information. Details: {e!s}")
+            self._connector.error_print(
+                f"Error occurred while fetching exception information. Details: {e!s}"
+            )
 
         if not error_code:
             error_text = f"Error message: {error_msg}"
@@ -78,7 +80,10 @@ class SilentpushUtils:
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Empty response and no information in the header, Status Code: {response.status_code}"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Empty response and no information in the header, Status Code: {response.status_code}",
+            ),
             None,
         )
 
@@ -113,7 +118,12 @@ class SilentpushUtils:
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         self._connector.error_print("Response", resp_json)
@@ -130,13 +140,16 @@ class SilentpushUtils:
                 if isinstance(resp_json, dict) and error_path:
                     return RetVal(
                         action_result.set_status(
-                            phantom.APP_ERROR, f"Failed to fetch feed data: {self.find_value_by_pattern(resp_json, error_path) or resp_json}"
+                            phantom.APP_ERROR,
+                            f"Failed to fetch feed data: {self.find_value_by_pattern(resp_json, error_path) or resp_json}",
                         ),
                         resp_json,
                     )
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
 
@@ -207,7 +220,12 @@ class SilentpushUtils:
         self._connector.save_progress("Adding data to vault")
         if not response:
             message = "No data found"
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error adding file to the vault: {message}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error adding file to the vault: {message}"
+                ),
+                None,
+            )
 
         file_extension = "csv"
         try:
@@ -215,7 +233,9 @@ class SilentpushUtils:
         except csv.Error:
             file_extension = "txt"
 
-        with tempfile.NamedTemporaryFile(mode="w", dir=Vault.get_vault_tmp_dir(), delete=False, encoding="utf-8") as f:
+        with tempfile.NamedTemporaryFile(
+            mode="w", dir=Vault.get_vault_tmp_dir(), delete=False, encoding="utf-8"
+        ) as f:
             tmp_file_path = f.name
             f.write(response)
         feed_uuid = self.extract_uuid(endpoint) or uuid.uuid4()
@@ -227,9 +247,19 @@ class SilentpushUtils:
             file_name=file_name,
         )
         if not success:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error adding file to the vault, Error: {msg}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error adding file to the vault, Error: {msg}"
+                ),
+                None,
+            )
 
-        return RetVal(action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_GET_DATA_EXPORT_SUCCESS_RESPONSE), vault_id)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_SUCCESS, consts.ACTION_GET_DATA_EXPORT_SUCCESS_RESPONSE
+            ),
+            vault_id,
+        )
 
     @staticmethod
     def _sanitize_csv(response):
@@ -240,7 +270,12 @@ class SilentpushUtils:
         writer = csv.writer(destination, lineterminator="\n")
 
         for row in reader:
-            writer.writerow([f"'{cell}" if cell.startswith(("=", "+", "-", "@", "\t", "\r")) else cell for cell in row])
+            writer.writerow(
+                [
+                    f"'{cell}" if cell.startswith(("=", "+", "-", "@", "\t", "\r")) else cell
+                    for cell in row
+                ]
+            )
 
         return destination.getvalue()
 
@@ -273,7 +308,9 @@ class SilentpushUtils:
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = f"{consts.BASE_URL.strip('/')}{endpoint}"
@@ -281,17 +318,28 @@ class SilentpushUtils:
         if self._connector.get_action_identifier() == "get_data_export":
             if not self._validate_export_url(endpoint):
                 return RetVal(
-                    action_result.set_status(phantom.APP_ERROR, "Feed URL must use the documented Silent Push HTTPS export endpoint"),
+                    action_result.set_status(
+                        phantom.APP_ERROR,
+                        "Feed URL must use the documented Silent Push HTTPS export endpoint",
+                    ),
                     resp_json,
                 )
             url = endpoint
 
-        kwargs["headers"] = {**self.get_auth_headers(self._connector.config), **(kwargs.get("headers") or {})}
+        kwargs["headers"] = {
+            **self.get_auth_headers(self._connector.config),
+            **(kwargs.get("headers") or {}),
+        }
 
         status, r = self.invoke_api(request_func, url, counter=0, **kwargs)
 
         if not status:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {r!s}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {r!s}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result, error_path, url)
 
@@ -306,7 +354,9 @@ class SilentpushUtils:
                 return action_result.set_status(phantom.APP_SUCCESS), response.content
             return action_result.set_status(phantom.APP_ERROR, "Failed to download screenshot")
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, f"Failed to download screenshot. Details: {e}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Failed to download screenshot. Details: {e}"
+            )
 
     def invoke_api(self, request_func, url, counter=0, **kwargs):
         timeout = consts.REQUEST_DEFAULT_TIMEOUT
@@ -317,7 +367,9 @@ class SilentpushUtils:
             return True, r
         except Exception as e:
             if "ConnectTimeoutError" in str(e) and counter < consts.MAX_RETRIES:
-                self._connector.debug_print(f"Connection timeout while making a rest call. Retrying {counter + 2} time")
+                self._connector.debug_print(
+                    f"Connection timeout while making a rest call. Retrying {counter + 2} time"
+                )
                 time.sleep(10)
                 return self.invoke_api(request_func, url, counter + 1, **kwargs)
             return False, e
@@ -332,7 +384,14 @@ class SilentpushUtils:
 
     def generate_json_body(self, body, allow_none, allow_empty, param, default_values):
         def _get_empty_value(_type):
-            empty_values = {"string": "", "boolean": "", "integer": 0, "float": 0, "dict": {}, "list": []}
+            empty_values = {
+                "string": "",
+                "boolean": "",
+                "integer": 0,
+                "float": 0,
+                "dict": {},
+                "list": [],
+            }
             return empty_values.get(_type, "")
 
         def _handle_template_value(key, value, body):
@@ -377,16 +436,24 @@ class Validator:
         """
         try:
             if not float(parameter).is_integer():
-                return action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_INT_PARAM.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_INVALID_INT_PARAM.format(key=key)
+                ), None
 
             parameter = int(parameter)
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_INVALID_INT_PARAM.format(key=key)
+            ), None
 
         if not allow_zero and parameter == 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.ERROR_ZERO_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_ZERO_INT_PARAM.format(key=key)
+            ), None
         if not allow_negative and parameter < 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.ERROR_NEG_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_NEG_INT_PARAM.format(key=key)
+            ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -405,10 +472,14 @@ class Validator:
             try:
                 parameter = ast.literal_eval(parameter)
             except Exception:
-                return action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_JSON_PARAM.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_INVALID_JSON_PARAM.format(key=key)
+                ), None
 
         if not isinstance(parameter, dict):
-            return action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_JSON_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_INVALID_JSON_PARAM.format(key=key)
+            ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -422,7 +493,9 @@ class Validator:
         :returns: phantom.APP_SUCCESS/phantom.APP_ERROR and parameter value itself.
         """
         if not isinstance(parameter, bool):
-            return action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_BOOL_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_INVALID_BOOL_PARAM.format(key=key)
+            ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -439,7 +512,8 @@ class Validator:
         parameter = parameter.lower()
         if parameter not in dropdown:
             return action_result.set_status(
-                phantom.APP_ERROR, consts.ERROR_INVALID_SELECTION.format(key, json.dumps(list(dropdown.keys())))
+                phantom.APP_ERROR,
+                consts.ERROR_INVALID_SELECTION.format(key, json.dumps(list(dropdown.keys()))),
             ), None
 
         return phantom.APP_SUCCESS, dropdown.get(parameter)

@@ -35,7 +35,9 @@ class GetDomainCertificates(BaseAction):
         Step 6: Invoke API
         Step 7: Handle the response
         """
-        self._connector.save_progress(consts.EXECUTION_START_MESSAGE.format("get_domain_certificates"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MESSAGE.format("get_domain_certificates")
+        )
 
         ret_val = self.__validate_params()
         if phantom.is_fail(ret_val):
@@ -78,7 +80,9 @@ class GetDomainCertificates(BaseAction):
             self._param["max_wait"] = value
 
         if "with_metadata" in self._param:
-            ret_val, value = self._connector.validator.validate_boolean(self._action_result, self._param.get("with_metadata"), "with_metadata")
+            ret_val, value = self._connector.validator.validate_boolean(
+                self._action_result, self._param.get("with_metadata"), "with_metadata"
+            )
 
             if not ret_val:
                 return ret_val
@@ -141,7 +145,10 @@ class GetDomainCertificates(BaseAction):
 
         endpoint = consts.GET_DOMAIN_CERTIFICATES_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 
@@ -167,7 +174,13 @@ class GetDomainCertificates(BaseAction):
 
         self._action_result.add_data(response)
 
-        summary = {"total_domain_certificates": len(response.get("response", {}).get("domain_certificates", []))}
+        summary = {
+            "total_domain_certificates": len(
+                response.get("response", {}).get("domain_certificates", [])
+            )
+        }
         self._action_result.update_summary(summary)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_DOMAIN_CERTIFICATES_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_DOMAIN_CERTIFICATES_SUCCESS_RESPONSE
+        )

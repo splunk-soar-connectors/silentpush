@@ -35,7 +35,9 @@ class GetSubnetReputation(BaseAction):
         Step 6: Invoke API
         Step 7: Handle the response
         """
-        self._connector.save_progress(consts.EXECUTION_START_MESSAGE.format("get_subnet_reputation"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MESSAGE.format("get_subnet_reputation")
+        )
 
         ret_val = self.__validate_params()
         if phantom.is_fail(ret_val):
@@ -51,7 +53,9 @@ class GetSubnetReputation(BaseAction):
     def __validate_params(self):
         """Validate parameters"""
         if "limit" in self._param:
-            ret_val, value = self._connector.validator.validate_integer(self._action_result, self._param.get("limit"), "limit")
+            ret_val, value = self._connector.validator.validate_integer(
+                self._action_result, self._param.get("limit"), "limit"
+            )
 
             if not ret_val:
                 return ret_val
@@ -80,13 +84,21 @@ class GetSubnetReputation(BaseAction):
 
         endpoint = consts.GET_SUBNET_REPUTATION_ENDPOINT
         for parameter in parameters:
-            endpoint = endpoint.replace("{{##}}".replace("##", parameter), quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"))
+            endpoint = endpoint.replace(
+                "{{##}}".replace("##", parameter),
+                quote(str(self._param.get(parameter)), safe="").replace(".", "%2E"),
+            )
 
         return endpoint, "get"
 
     def __make_rest_call(self, url, method, headers=None, param=None, body=None):
         """Invoke API"""
-        args = {"endpoint": url, "action_result": self._action_result, "method": method.lower(), "headers": headers or {}}
+        args = {
+            "endpoint": url,
+            "action_result": self._action_result,
+            "method": method.lower(),
+            "headers": headers or {},
+        }
 
         if param:
             args["endpoint"] = f"{args['endpoint']}?{urlencode(param)}"
@@ -100,4 +112,6 @@ class GetSubnetReputation(BaseAction):
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_SUBNET_REPUTATION_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_SUBNET_REPUTATION_SUCCESS_RESPONSE
+        )

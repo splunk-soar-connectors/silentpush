@@ -30,9 +30,16 @@ class SilentpushAction(unittest.TestCase):
     def setUp(self):
         self.connector = SilentpushConnector()
         self.test_json = dict(silentpush_constant.TEST_JSON)
-        self.test_json["config"] = {**self.test_json["config"], **silentpush_constant.APIKEY_AUTH_CONFIG}
-        self.test_json.update({"action": "get nameserver reputation", "identifier": "get_nameserver_reputation"})
-        self.run_job_endpoint = consts.GET_NAMESERVER_REPUTATION_ENDPOINT.replace("{{nameserver}}", silentpush_constant.NS_SERVER)
+        self.test_json["config"] = {
+            **self.test_json["config"],
+            **silentpush_constant.APIKEY_AUTH_CONFIG,
+        }
+        self.test_json.update(
+            {"action": "get nameserver reputation", "identifier": "get_nameserver_reputation"}
+        )
+        self.run_job_endpoint = consts.GET_NAMESERVER_REPUTATION_ENDPOINT.replace(
+            "{{nameserver}}", silentpush_constant.NS_SERVER
+        )
 
         return super().setUp()
 
@@ -41,11 +48,15 @@ class SilentpushAction(unittest.TestCase):
 
         Patch the get() to run job.
         """
-        self.test_json["parameters"] = [{"nameserver": silentpush_constant.NS_SERVER, "limit": 3, "explain": True}]
+        self.test_json["parameters"] = [
+            {"nameserver": silentpush_constant.NS_SERVER, "limit": 3, "explain": True}
+        ]
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.GET_NAMESERVER_REPUTATION_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.GET_NAMESERVER_REPUTATION_VALID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -65,7 +76,9 @@ class SilentpushAction(unittest.TestCase):
 
         Patch the get() to run job.
         """
-        self.test_json["parameters"] = [{"nameserver": silentpush_constant.NS_SERVER, "limit": 3, "explain": True}]
+        self.test_json["parameters"] = [
+            {"nameserver": silentpush_constant.NS_SERVER, "limit": 3, "explain": True}
+        ]
 
         mock_get.return_value.status_code = 400
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
@@ -89,7 +102,9 @@ class SilentpushAction(unittest.TestCase):
 
         Patch the get() to run job.
         """
-        self.test_json["parameters"] = [{"nameserver": silentpush_constant.NS_SERVER, "limit": -10, "explain": True}]
+        self.test_json["parameters"] = [
+            {"nameserver": silentpush_constant.NS_SERVER, "limit": -10, "explain": True}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

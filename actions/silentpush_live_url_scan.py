@@ -146,4 +146,6 @@ class LiveUrlScan(BaseAction):
 
         self._action_result.add_data(response)
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_LIVE_URL_SCAN_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_LIVE_URL_SCAN_SUCCESS_RESPONSE
+        )

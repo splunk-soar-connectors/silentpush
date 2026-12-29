@@ -43,7 +43,9 @@ class SilentpushAction(unittest.TestCase):
                 "identifier": "get_domain_certificates",
             }
         )
-        self.run_job_endpoint = consts.GET_DOMAIN_CERTIFICATES_ENDPOINT.replace("{{domain}}", "domain")
+        self.run_job_endpoint = consts.GET_DOMAIN_CERTIFICATES_ENDPOINT.replace(
+            "{{domain}}", "domain"
+        )
 
         return super().setUp()
 
@@ -70,7 +72,9 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.GET_DOMAIN_CERTIFICATES_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.GET_DOMAIN_CERTIFICATES_VALID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -109,7 +113,9 @@ class SilentpushAction(unittest.TestCase):
 
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = silentpush_constant.DEFAULT_JSON_HEADERS
-        mock_get.return_value.json.return_value = silentpush_responses.GET_DOMAIN_CERTIFICATES_VALID_RESP
+        mock_get.return_value.json.return_value = (
+            silentpush_responses.GET_DOMAIN_CERTIFICATES_VALID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
