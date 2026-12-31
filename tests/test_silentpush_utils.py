@@ -94,7 +94,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
         )
 
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
         self.assertEqual(self.action_result.get_message(), expected_message)
 
 
@@ -286,7 +286,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
         status, value = self.util._process_html_response(self.response, self.action_result)
         self.assertEqual(status, expected_value)
         self.assertEqual(self.action_result.get_message(), expected_message)
-        self.assertIsNone(value)
+        assert (value) is None
 
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
@@ -299,7 +299,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
 
 
 class TestProcessJsonResponse(unittest.TestCase):
@@ -371,8 +371,8 @@ class TestGeneralCases(unittest.TestCase):
             "/endpoint", self.action_result, method="invalid_method"
         )
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
+        assert (response) is None
+        assert (self.action_result.get_message()) == ("Invalid method: invalid_method")
 
     @patch("silentpush_utils.requests.get")
     def test_make_rest_call_throw_exception(self, mock_get):
@@ -381,10 +381,9 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util.make_rest_call("/endpoint", self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(
-            self.action_result.get_message(),
-            "Error Connecting to server. Details: ('error code', 'error message')",
+        assert (response) is None
+        assert (self.action_result.get_message()) == (
+            "Error Connecting to server. Details: ('error code', 'error message')"
         )
 
     def test_process_response_unknown_fail(self):
@@ -396,7 +395,7 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert (response) is None
         self.assertIn(
             "Can't process response from server. Status Code: 500 Data from server: dummy content",
             self.action_result.get_message(),
@@ -415,19 +414,19 @@ class TestFindValueByPattern(unittest.TestCase):
         """Test value found in JSON data."""
         data = {"level1": {"level2": {"key": "value"}}}
         pattern = "level1.level2.key"
-        self.assertEqual(self.util.find_value_by_pattern(data, pattern), "value")
+        assert (self.util.find_value_by_pattern(data, pattern)) == ("value")
 
     def test_find_value_by_pattern_not_found(self):
         """Test value not found in JSON data."""
         data = {"level1": {"level2": {"key": "value"}}}
         pattern = "level1.level3.key"
-        self.assertIsNone(self.util.find_value_by_pattern(data, pattern))
+        assert (self.util.find_value_by_pattern(data, pattern)) is None
 
     def test_find_value_by_pattern_with_list(self):
         """Test value found in list."""
         data = {"level1": [{"key": "value1"}, {"key": "value2"}]}
         pattern = "level1.1.key"
-        self.assertEqual(self.util.find_value_by_pattern(data, pattern), "value2")
+        assert (self.util.find_value_by_pattern(data, pattern)) == ("value2")
 
 
 class TestGenerateJsonBody(unittest.TestCase):
@@ -513,7 +512,7 @@ class TestInvokeAPI(unittest.TestCase):
         status, response = self.util.invoke_api(mock_get, "http://example.com")
         self.assertTrue(status)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.text, '{"key": "value"}')
+        assert (response.text) == ('{"key": "value"}')
 
     @patch("silentpush_utils.requests.get")
     def test_invoke_api_failure(self, mock_get):
@@ -616,5 +615,5 @@ class TestValidateDropdownMethod(unittest.TestCase):
         )
 
         self.assertFalse(ret_val)
-        self.assertIsNone(output)
+        assert (output) is None
         self.assertEqual(self.action_result.get_message(), expected_message)

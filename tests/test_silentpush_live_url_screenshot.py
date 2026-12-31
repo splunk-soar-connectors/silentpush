@@ -115,9 +115,9 @@ class SilentpushAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
     @patch("silentpush_utils.requests.get")
     def test_live_url_screenshot_invalid_image_response(self, mock_get):
@@ -203,9 +203,9 @@ class SilentpushAction(unittest.TestCase):
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
     @patch("silentpush_utils.requests.get")
     def test_live_url_screenshot_error_in_vault_info(self, mock_get):
@@ -236,9 +236,9 @@ class SilentpushAction(unittest.TestCase):
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
     @patch("silentpush_utils.requests.get")
     def test_live_url_screenshot_error_in_vault(self, mock_get):
@@ -256,9 +256,9 @@ class SilentpushAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
     @patch("silentpush_utils.requests.get")
     def test_live_url_screenshot_invalid_response_url(self, mock_get):
@@ -276,9 +276,9 @@ class SilentpushAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
     @patch("silentpush_utils.requests.get")
     def test_live_url_screenshot_invalid_response(self, mock_get):
@@ -294,9 +294,9 @@ class SilentpushAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert (ret_val["result_summary"]["total_objects"]) == 1
+        assert (ret_val["result_summary"]["total_objects_successful"]) == 0
+        assert (ret_val["status"]) == ("failed")
 
 
 # Helper class to create a mock response object
