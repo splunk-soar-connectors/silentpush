@@ -35,7 +35,7 @@ class TestRetValClass(unittest.TestCase):
             ["two_value", [True, {"key": "value"}], (True, {"key": "value"})],
         ]
     )
-    def test_ret_val_pass(self, _, input_val, expected):
+    def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
         self.assertEqual(output, expected)
@@ -56,7 +56,7 @@ class TestValidateIntegerMethod(unittest.TestCase):
             ["integer", 10, 10.0, ""],
         ]
     )
-    def test_validate_integer_pass(self, _, input_value, expected_value, expected_message):
+    def test_validate_integer_pass(self, case_name, input_value, expected_value, expected_message):
         """Test the valid cases for the validate integer method."""
         ret_val, output = self.util.validate_integer(self.action_result, input_value, "delta", True)
 
@@ -85,7 +85,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
             ["negative", -10, "Please provide a positive integer value in the 'delta' parameter"],
         ]
     )
-    def test_validate_integer_fail(self, _, input_value, expected_message, allow_negative=False):
+    def test_validate_integer_fail(
+        self, case_name, input_value, expected_message, allow_negative=False
+    ):
         """Test the failed cases for the validate integer method."""
         ret_val, output = self.util.validate_integer(
             self.action_result, input_value, "delta", False, allow_negative
@@ -106,7 +108,9 @@ class TestValidateDictMethod(unittest.TestCase):
         return super().setUp()
 
     @parameterized.expand([["valid JSON string", "{'ok': True}", "", {"ok": True}, ""]])
-    def test_validate_dict_pass(self, _, input_value, key, expected_value, expected_message):
+    def test_validate_dict_pass(
+        self, case_name, input_value, key, expected_value, expected_message
+    ):
         """Test the valid cases for the validate dict method."""
         ret_val, output = self.util.validate_dict(self.action_result, input_value, key)
 
@@ -132,7 +136,9 @@ class TestValidateDictMethod(unittest.TestCase):
             ],
         ]
     )
-    def test_validate_dict_fail(self, _, input_value, key, expected_value, expected_message):
+    def test_validate_dict_fail(
+        self, case_name, input_value, key, expected_value, expected_message
+    ):
         """Test the failed cases for the validate dict method."""
         ret_val, output = self.util.validate_dict(self.action_result, input_value, key)
 
@@ -151,7 +157,9 @@ class TestValidateBooleanMethod(unittest.TestCase):
         return super().setUp()
 
     @parameterized.expand([["valid Boolean", True, "", True, ""]])
-    def test_validate_boolean_pass(self, _, input_value, key, expected_value, expected_message):
+    def test_validate_boolean_pass(
+        self, case_name, input_value, key, expected_value, expected_message
+    ):
         """Test the valid cases for the validate boolean method."""
         ret_val, output = self.util.validate_boolean(self.action_result, input_value, key)
 
@@ -170,7 +178,9 @@ class TestValidateBooleanMethod(unittest.TestCase):
             ]
         ]
     )
-    def test_validate_boolean_fail(self, _, input_value, key, expected_value, expected_message):
+    def test_validate_boolean_fail(
+        self, case_name, input_value, key, expected_value, expected_message
+    ):
         """Test the failed cases for the validate boolean method."""
         ret_val, output = self.util.validate_boolean(self.action_result, input_value, key)
 
@@ -209,7 +219,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
             ],
         ]
     )
-    def test_get_error_message_from_exception(self, _, input_value, expected_message):
+    def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
         self.assertEqual(error_text, expected_message)
@@ -226,7 +236,7 @@ class TestProcessEmptyResponse(unittest.TestCase):
         return super().setUp()
 
     @parameterized.expand([["success_code", 200, True, {}], ["error_code", 404, False, None]])
-    def test_process_empty_response(self, _, mock_code, expected_status, expected_value):
+    def test_process_empty_response(self, case_name, mock_code, expected_status, expected_value):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
@@ -266,7 +276,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
             ],
         ]
     )
-    def test_process_html_response(self, _, response_value, expected_value, expected_message):
+    def test_process_html_response(
+        self, case_name, response_value, expected_value, expected_message
+    ):
         """Test the pass and fail cases of process html response method."""
         if response_value:
             self.response.text = response_value
@@ -546,7 +558,7 @@ class TestExportSecurityHelpers(unittest.TestCase):
             ["fragment", "https://app.silentpush.com/app/v1/export/feed.csv#fragment"],
         ]
     )
-    def test_validate_export_url_fail(self, _, url):
+    def test_validate_export_url_fail(self, case_name, url):
         self.assertFalse(SilentpushUtils._validate_export_url(url))
 
     def test_sanitize_csv_neutralizes_formula_cells(self):
@@ -577,7 +589,7 @@ class TestValidateDropdownMethod(unittest.TestCase):
             ["valid_option3", "option3", "value3", ""],
         ]
     )
-    def test_validate_dropdown_pass(self, _, input_value, expected_value, expected_message):
+    def test_validate_dropdown_pass(self, case_name, input_value, expected_value, expected_message):
         """Test the valid cases for the validate dropdown method."""
         ret_val, output = self.util.validate_dropdown(
             self.action_result, input_value, "choice", self.dropdown
@@ -597,7 +609,7 @@ class TestValidateDropdownMethod(unittest.TestCase):
             ]
         ]
     )
-    def test_validate_dropdown_fail(self, _, input_value, expected_value, expected_message):
+    def test_validate_dropdown_fail(self, case_name, input_value, expected_value, expected_message):
         """Test the failed cases for the validate dropdown method."""
         ret_val, output = self.util.validate_dropdown(
             self.action_result, input_value, "choice", self.dropdown
