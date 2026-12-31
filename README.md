@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 1.1.4 <br>
 Product Vendor: Silent Push <br>
 Product Name: Silent Push <br>
-Minimum Product Version: 6.3.0
+Minimum Product Version: 7.0.0
 
 This connector integrates with the Silent Push system to gain insights into domain/IP information, reputations, enrichment, and infratag related details. It also provides functionality to live-scan URLs and take screenshots of them. Additionally, it allows fetching future attack feeds from the Silent Push system
 

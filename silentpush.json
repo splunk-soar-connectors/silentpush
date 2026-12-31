@@ -7,7 +7,7 @@
     "logo": "logo_silentpush.svg",
     "logo_dark": "logo_silentpush_dark.svg",
     "product_name": "Silent Push",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) 2024-2026 Splunk Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-12-21T09:08:22.937311Z",
     "package_name": "phantom_silentpush",
     "main_module": "silentpush_connector.py",
-    "min_phantom_version": "6.3.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": true,
     "latest_tested_versions": [
         "Silent Push Cloud v4.1, April 23, 2025"
@@ -9499,9 +9499,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
