@@ -440,9 +440,8 @@ class TestGenerateJsonBody(unittest.TestCase):
         param = {"param_value": "dynamic_value"}
         default_values = {"default_value": "default_value"}
         expected_body = {"key1": "value1", "key2": "dynamic_value", "key3": "default_value"}
-        self.assertEqual(
-            util.generate_json_body(body, allow_none, allow_empty, param, default_values),
-            expected_body,
+        assert (util.generate_json_body(body, allow_none, allow_empty, param, default_values)) == (
+            expected_body
         )
 
     def test_generate_json_body_allow_none(self):
@@ -454,9 +453,8 @@ class TestGenerateJsonBody(unittest.TestCase):
         param = {"param_value": "dynamic_value"}
         default_values = {}
         expected_body = {"key1": "value1", "key2": "dynamic_value", "key3": None}
-        self.assertEqual(
-            util.generate_json_body(body, allow_none, allow_empty, param, default_values),
-            expected_body,
+        assert (util.generate_json_body(body, allow_none, allow_empty, param, default_values)) == (
+            expected_body
         )
 
     def test_generate_json_body_allow_empty(self):
@@ -484,9 +482,8 @@ class TestGenerateJsonBody(unittest.TestCase):
             "key4": [],
             "key5": {},
         }
-        self.assertEqual(
-            util.generate_json_body(body, allow_none, allow_empty, param, default_values),
-            expected_body,
+        assert (util.generate_json_body(body, allow_none, allow_empty, param, default_values)) == (
+            expected_body
         )
 
 
