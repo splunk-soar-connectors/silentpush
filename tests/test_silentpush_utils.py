@@ -38,7 +38,7 @@ class TestRetValClass(unittest.TestCase):
     def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
-        self.assertEqual(output, expected)
+        assert output == expected
 
 
 class TestValidateIntegerMethod(unittest.TestCase):
@@ -60,9 +60,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
         """Test the valid cases for the validate integer method."""
         ret_val, output = self.util.validate_integer(self.action_result, input_value, "delta", True)
 
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
     @parameterized.expand(
         [
@@ -93,9 +93,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
             self.action_result, input_value, "delta", False, allow_negative
         )
 
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert self.action_result.get_message() == expected_message
 
 
 class TestValidateDictMethod(unittest.TestCase):
@@ -114,9 +114,9 @@ class TestValidateDictMethod(unittest.TestCase):
         """Test the valid cases for the validate dict method."""
         ret_val, output = self.util.validate_dict(self.action_result, input_value, key)
 
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
     @parameterized.expand(
         [
@@ -142,9 +142,9 @@ class TestValidateDictMethod(unittest.TestCase):
         """Test the failed cases for the validate dict method."""
         ret_val, output = self.util.validate_dict(self.action_result, input_value, key)
 
-        self.assertFalse(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert not ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
 
 class TestValidateBooleanMethod(unittest.TestCase):
@@ -163,9 +163,9 @@ class TestValidateBooleanMethod(unittest.TestCase):
         """Test the valid cases for the validate boolean method."""
         ret_val, output = self.util.validate_boolean(self.action_result, input_value, key)
 
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
     @parameterized.expand(
         [
@@ -184,9 +184,9 @@ class TestValidateBooleanMethod(unittest.TestCase):
         """Test the failed cases for the validate boolean method."""
         ret_val, output = self.util.validate_boolean(self.action_result, input_value, key)
 
-        self.assertFalse(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert not ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
 
 class TestGetErrorMessageFromException(unittest.TestCase):
@@ -222,7 +222,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
     def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
-        self.assertEqual(error_text, expected_message)
+        assert error_text == expected_message
 
 
 class TestProcessEmptyResponse(unittest.TestCase):
@@ -240,8 +240,8 @@ class TestProcessEmptyResponse(unittest.TestCase):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status
+        assert value == expected_value
 
 
 class TestProcessHtmlResponse(unittest.TestCase):
@@ -284,8 +284,8 @@ class TestProcessHtmlResponse(unittest.TestCase):
             self.response.text = response_value
         self.response.status_code = 402
         status, value = self.util._process_html_response(self.response, self.action_result)
-        self.assertEqual(status, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert status == expected_value
+        assert self.action_result.get_message() == expected_message
         assert (value) is None
 
     def test_process_response_html_fail(self):
@@ -298,7 +298,7 @@ class TestProcessHtmlResponse(unittest.TestCase):
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
 
 
@@ -349,8 +349,8 @@ class TestProcessJsonResponse(unittest.TestCase):
         status, value = self.util._process_json_response(
             self.response, self.action_result, error_path
         )
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status
+        assert value == expected_value
 
 
 class TestGeneralCases(unittest.TestCase):
@@ -370,7 +370,7 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util.make_rest_call(
             "/endpoint", self.action_result, method="invalid_method"
         )
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (self.action_result.get_message()) == ("Invalid method: invalid_method")
 
@@ -380,7 +380,7 @@ class TestGeneralCases(unittest.TestCase):
         mock_get.side_effect = Exception("error code", "error message")
 
         ret_val, response = self.util.make_rest_call("/endpoint", self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (self.action_result.get_message()) == (
             "Error Connecting to server. Details: ('error code', 'error message')"
@@ -394,7 +394,7 @@ class TestGeneralCases(unittest.TestCase):
         response_obj.headers = {}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (response) is None
         assert (
             "Can't process response from server. Status Code: 500 Data from server: dummy content"
@@ -506,8 +506,8 @@ class TestInvokeAPI(unittest.TestCase):
         mock_response.text = '{"key": "value"}'
         mock_get.return_value = mock_response
         status, response = self.util.invoke_api(mock_get, "http://example.com")
-        self.assertTrue(status)
-        self.assertEqual(response.status_code, 200)
+        assert status
+        assert response.status_code == 200
         assert (response.text) == ('{"key": "value"}')
 
     @patch("silentpush_utils.requests.get")
@@ -515,8 +515,8 @@ class TestInvokeAPI(unittest.TestCase):
         """Test API invocation with an exception."""
         mock_get.side_effect = requests.exceptions.ConnectTimeout
         status, response = self.util.invoke_api(mock_get, "http://example.com")
-        self.assertFalse(status)
-        self.assertIsInstance(response, requests.exceptions.ConnectTimeout)
+        assert not status
+        assert isinstance(response, requests.exceptions.ConnectTimeout)
 
 
 class TestExportSecurityHelpers(unittest.TestCase):
@@ -535,7 +535,7 @@ class TestExportSecurityHelpers(unittest.TestCase):
         ]
     )
     def test_validate_export_url_pass(self, _, url):
-        self.assertTrue(SilentpushUtils._validate_export_url(url))
+        assert SilentpushUtils._validate_export_url(url)
 
     @parameterized.expand(
         [
@@ -554,13 +554,13 @@ class TestExportSecurityHelpers(unittest.TestCase):
         ]
     )
     def test_validate_export_url_fail(self, case_name, url):
-        self.assertFalse(SilentpushUtils._validate_export_url(url))
+        assert not SilentpushUtils._validate_export_url(url)
 
     def test_sanitize_csv_neutralizes_formula_cells(self):
         response = 'normal,=formula,+sum,-value,@command,"\tTabbed","\rCarriage"\n'
         expected = "normal,'=formula,'+sum,'-value,'@command,'\tTabbed,'\rCarriage\n"
 
-        self.assertEqual(SilentpushUtils._sanitize_csv(response), expected)
+        assert SilentpushUtils._sanitize_csv(response) == expected
 
     def test_sanitize_csv_rejects_malformed_input(self):
         with self.assertRaises(csv.Error):
@@ -590,9 +590,9 @@ class TestValidateDropdownMethod(unittest.TestCase):
             self.action_result, input_value, "choice", self.dropdown
         )
 
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
     @parameterized.expand(
         [
@@ -610,6 +610,6 @@ class TestValidateDropdownMethod(unittest.TestCase):
             self.action_result, input_value, "choice", self.dropdown
         )
 
-        self.assertFalse(ret_val)
+        assert not ret_val
         assert (output) is None
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert self.action_result.get_message() == expected_message

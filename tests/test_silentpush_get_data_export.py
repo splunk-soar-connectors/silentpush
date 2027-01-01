@@ -69,7 +69,7 @@ class SilentpushAction(unittest.TestCase):
 
             ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
             ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
+        assert ret_val["status"] == "success"
 
         mock_get.assert_called_with(
             "https://app.silentpush.com/app/v1/export/organization-exports/294ed3e2-112d-424e-9a93-9e4e1a071f98_indicators.csv",
@@ -98,7 +98,7 @@ class SilentpushAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["status"] == "failed"
 
         mock_get.assert_called_with(
             "https://app.silentpush.com/app/v1/export/organization-exports/222222-2222-2222-2222-22222222222_indicators.txt",
