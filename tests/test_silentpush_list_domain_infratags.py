@@ -1,4 +1,4 @@
-# File: test_silentpush_list_domain_infratags.py
+# This source file is test_silentpush_list_domain_infratags.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

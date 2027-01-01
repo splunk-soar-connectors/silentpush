@@ -1,4 +1,4 @@
-# File: silentpush_search_domains.py
+# This source file is silentpush_search_domains.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

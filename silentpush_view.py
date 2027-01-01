@@ -1,4 +1,4 @@
-# File: silentpush_view.py
+# This source file is silentpush_view.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

@@ -1,4 +1,4 @@
-# File: silentpush_search_scan_data.py
+# This source file is silentpush_search_scan_data.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

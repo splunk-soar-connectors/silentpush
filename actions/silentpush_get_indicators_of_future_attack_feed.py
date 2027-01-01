@@ -1,4 +1,4 @@
-# File: silentpush_get_indicators_of_future_attack_feed.py
+# This source file is silentpush_get_indicators_of_future_attack_feed.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

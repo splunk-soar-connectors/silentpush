@@ -1,4 +1,4 @@
-# File: silentpush_live_url_screenshot.py
+# This source file is silentpush_live_url_screenshot.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

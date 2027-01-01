@@ -1,4 +1,4 @@
-# File: silentpush_get_subnet_reputation.py
+# This source file is silentpush_get_subnet_reputation.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

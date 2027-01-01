@@ -1,4 +1,4 @@
-# File: silentpush_list_ip_information.py
+# This source file is silentpush_list_ip_information.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

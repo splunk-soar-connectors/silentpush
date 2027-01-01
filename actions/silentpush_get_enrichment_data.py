@@ -1,4 +1,4 @@
-# File: silentpush_get_enrichment_data.py
+# This source file is silentpush_get_enrichment_data.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

@@ -1,4 +1,4 @@
-# File: test_silentpush_list_domain_information.py
+# This source file is test_silentpush_list_domain_information.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

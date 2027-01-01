@@ -1,4 +1,4 @@
-# File: test_silentpush_live_url_scan.py
+# This source file is test_silentpush_live_url_scan.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

@@ -1,4 +1,4 @@
-# File: test_widget_templates.py
+# This source file is test_widget_templates.py.
 #
 # Copyright (c) 2026 Splunk Inc.
 #

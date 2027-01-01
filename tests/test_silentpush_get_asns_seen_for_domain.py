@@ -1,4 +1,4 @@
-# File: test_silentpush_get_asns_seen_for_domain.py
+# This source file is test_silentpush_get_asns_seen_for_domain.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

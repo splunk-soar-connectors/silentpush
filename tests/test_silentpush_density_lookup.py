@@ -1,4 +1,4 @@
-# File: test_silentpush_density_lookup.py
+# This source file is test_silentpush_density_lookup.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

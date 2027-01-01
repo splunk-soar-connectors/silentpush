@@ -1,4 +1,4 @@
-# File: silentpush_test_connectivity.py
+# This source file is silentpush_test_connectivity.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #

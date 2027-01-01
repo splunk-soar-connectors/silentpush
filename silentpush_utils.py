@@ -1,4 +1,4 @@
-# File: silentpush_utils.py
+# This source file is silentpush_utils.py.
 #
 # Copyright (c) 2024-2026 Splunk Inc.
 #
